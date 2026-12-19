@@ -1,0 +1,1885 @@
+<style>
+:root{
+  --orange:#ff7a18; --orange2:#ffa03a; --grad:linear-gradient(135deg,#ff9a3d,#ff6a00 55%,#f2540a);
+  --ink:#f5f5f7; --mut:rgba(235,235,245,.64); --mut2:rgba(235,235,245,.44);
+  --glass:rgba(255,255,255,.055); --glass2:rgba(255,255,255,.09);
+  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.07);
+  --green:#30d158; --blue:#5eb1ff; --red:#ff453a; --amber:#ff9f0a;
+  --radius:20px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0;color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display",Inter,system-ui,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;text-align:left;-webkit-font-smoothing:antialiased}
+body{background:
+  radial-gradient(1100px 620px at 12% -12%, rgba(255,106,0,.22), transparent 60%),
+  radial-gradient(900px 560px at 92% -4%, rgba(255,170,60,.12), transparent 55%),
+  radial-gradient(900px 700px at 55% 112%, rgba(255,80,0,.09), transparent 60%),
+  radial-gradient(600px 400px at 78% 78%, rgba(255,120,20,.06), transparent 60%),
+  #070709;
+  background-attachment:fixed}
+::selection{background:rgba(255,122,24,.45)}
+::-webkit-scrollbar{width:10px;height:10px}
+::-webkit-scrollbar-thumb{background:rgba(255,255,255,.18);border-radius:99px;border:2px solid transparent;background-clip:padding-box}
+::-webkit-scrollbar-thumb:hover{background:rgba(255,150,60,.45);background-clip:padding-box}
+::-webkit-scrollbar-track{background:transparent}
+button{font-family:inherit;cursor:pointer} input,select,textarea{font-family:inherit}
+input[type=checkbox]{accent-color:var(--orange)}
+.hidden{display:none!important}
+#app{display:flex;min-height:100vh}
+/* ---------- Sidebar (glass) ---------- */
+#sidebar{width:248px;flex:0 0 248px;background:rgba(16,16,20,.62);backdrop-filter:blur(26px) saturate(180%);-webkit-backdrop-filter:blur(26px) saturate(180%);border-right:1px solid var(--line2);color:var(--mut);display:flex;flex-direction:column;padding:20px 14px;position:sticky;top:0;height:100vh}
+.logo{padding:2px 6px 18px}
+.brand-logo{width:100%;max-width:204px;height:auto;display:block;filter:drop-shadow(0 6px 18px rgba(255,106,0,.28))}
+.nav-btn{display:flex;align-items:center;gap:11px;width:100%;padding:11px 13px;margin:3px 0;border:1px solid transparent;border-radius:13px;background:transparent;color:var(--mut);font-size:14px;font-weight:600;text-align:left;transition:all .18s ease}
+.nav-btn:hover{background:rgba(255,255,255,.06);color:#fff}
+.nav-btn.active{background:linear-gradient(135deg,rgba(255,154,61,.22),rgba(255,106,0,.14));border-color:rgba(255,150,60,.35);color:#fff;box-shadow:0 6px 18px rgba(255,106,0,.18), inset 0 1px 0 rgba(255,255,255,.08)}
+.nav-btn.active svg{color:#ffa04d}
+.nav-btn svg{flex:0 0 19px}
+.side-foot{margin-top:auto;background:var(--glass);border:1px solid var(--line2);border-radius:16px;padding:13px;font-size:12px;backdrop-filter:blur(14px)}
+.side-foot .row{display:flex;justify-content:space-between;align-items:center;margin:5px 0;color:var(--mut)}
+.dot{width:8px;height:8px;border-radius:50%;background:#636366;display:inline-block}
+.dot.on{background:var(--green);box-shadow:0 0 0 4px rgba(48,209,88,.18)}
+.dot.warn{background:var(--amber);box-shadow:0 0 0 4px rgba(255,159,10,.16)} .dot.err{background:var(--red);box-shadow:0 0 0 4px rgba(255,69,58,.16)}
+.side-foot small{color:var(--mut2);display:block;margin-top:7px;line-height:1.45}
+/* ---------- Main ---------- */
+#mainwrap{flex:1;min-width:0;display:flex;flex-direction:column}
+#topbar{position:sticky;top:0;z-index:30;background:rgba(10,10,13,.55);backdrop-filter:blur(24px) saturate(180%);-webkit-backdrop-filter:blur(24px) saturate(180%);border-bottom:1px solid var(--line2);display:flex;align-items:center;gap:14px;padding:13px 26px}
+#viewTitle{font-size:21px;font-weight:800;margin:0;letter-spacing:-.02em}
+#viewSub{font-size:12.5px;color:var(--mut);margin:1px 0 0}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.mode-pill{display:inline-flex;align-items:center;gap:7px;padding:6px 13px;border-radius:999px;font-size:12px;font-weight:800;border:1px solid}
+.mode-pill.demo{background:rgba(255,159,10,.14);color:#ffb340;border-color:rgba(255,159,10,.4)}
+.mode-pill.live{background:rgba(48,209,88,.14);color:#5ee08c;border-color:rgba(48,209,88,.4)}
+.gw-ind{display:inline-flex;align-items:center;gap:6px;font-size:12px;font-weight:700;color:var(--mut);background:var(--glass);border:1px solid var(--line2);padding:6px 11px;border-radius:999px}
+.biz-chip{display:flex;align-items:center;gap:8px;font-size:13px;font-weight:700}
+.avatar{width:32px;height:32px;border-radius:50%;background:var(--grad);color:#fff;display:inline-flex;align-items:center;justify-content:center;font-size:12px;font-weight:800;overflow:hidden;flex:0 0 32px;box-shadow:0 4px 12px rgba(255,106,0,.35)}
+.avatar img{width:100%;height:100%;object-fit:cover}
+.content{padding:22px 26px 44px;max-width:1440px;width:100%;margin:0 auto}
+.card{background:linear-gradient(165deg,rgba(255,255,255,.075),rgba(255,255,255,.028));backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--line);border-radius:var(--radius);padding:20px;box-shadow:0 10px 34px rgba(0,0,0,.32), inset 0 1px 0 rgba(255,255,255,.07)}
+.card h3{margin:0;font-size:15.5px;letter-spacing:-.01em} .card .sub{color:var(--mut);font-size:12.5px;margin-top:3px}
+.sec-title{font-size:13px;font-weight:800;color:var(--mut2);text-transform:uppercase;letter-spacing:.06em;margin:4px 0 10px}
+/* KPI */
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:16px}
+.kpi .label{font-size:12.5px;color:var(--mut);font-weight:700}
+.kpi .val{font-size:28px;font-weight:800;margin:4px 0 2px;letter-spacing:-.02em}
+.kpi .trend{font-size:12px;font-weight:700}
+.up{color:#4ade80}.down{color:#ff8a80}.mut2{color:var(--mut2);font-weight:600}
+.kpi-icon{float:right;width:38px;height:38px;border-radius:12px;display:flex;align-items:center;justify-content:center;background:rgba(255,122,24,.15);border:1px solid rgba(255,150,60,.28);color:#ffa04d;font-weight:800}
+/* charts */
+.charts-row{display:grid;grid-template-columns:1.9fr 1fr;gap:14px;margin-bottom:14px}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:12px;color:var(--mut);font-weight:700;margin-top:8px}
+.legend i{width:10px;height:10px;border-radius:3px;display:inline-block;margin-right:5px}
+.donut-wrap{display:flex;align-items:center;gap:16px}
+.donut-legend{font-size:13px;display:flex;flex-direction:column;gap:8px;color:var(--mut)}
+.donut-legend b{float:right;margin-left:18px;color:var(--ink)}
+/* gateway cards */
+.gw-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:16px}
+.gw-head{display:flex;align-items:center;gap:10px}
+.gw-logo{width:40px;height:40px;border-radius:12px;color:#fff;font-weight:900;display:flex;align-items:center;justify-content:center;font-size:13px;box-shadow:inset 0 1px 0 rgba(255,255,255,.25), 0 6px 16px rgba(0,0,0,.3)}
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap;border:1px solid transparent}
+.b-wati{background:rgba(94,162,255,.14);color:#8fc0ff;border-color:rgba(94,162,255,.3)}
+.b-waha{background:rgba(37,211,102,.13);color:#54e08b;border-color:rgba(37,211,102,.3)}
+.b-read{background:rgba(10,132,255,.16);color:#7db8ff;border-color:rgba(10,132,255,.35)}
+.b-delivered{background:rgba(48,209,88,.13);color:#5ee08c;border-color:rgba(48,209,88,.3)}
+.b-sent{background:rgba(255,255,255,.07);color:var(--mut);border-color:var(--line2)}
+.b-failed{background:rgba(255,69,58,.14);color:#ff8a80;border-color:rgba(255,69,58,.32)}
+.b-completed{background:rgba(48,209,88,.13);color:#5ee08c;border-color:rgba(48,209,88,.3)}
+.b-running{background:rgba(255,159,10,.15);color:#ffb340;border-color:rgba(255,159,10,.35)}
+.b-queue{background:rgba(255,255,255,.07);color:var(--mut);border-color:var(--line2)}
+.kv{display:flex;justify-content:space-between;gap:12px;font-size:13px;padding:7px 0;border-bottom:1px dashed rgba(255,255,255,.07)}
+.kv:last-child{border-bottom:0}.kv span{color:var(--mut)} .kv b{font-weight:700;text-align:right;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:60%}
+/* tables */
+.tbl{width:100%;border-collapse:collapse;font-size:13px}
+.tbl th{text-align:left;color:var(--mut2);font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:10px;border-bottom:1px solid rgba(255,255,255,.055);vertical-align:middle}
+.tbl tr:hover td{background:rgba(255,255,255,.04)}
+.progress{height:7px;background:rgba(255,255,255,.10);border-radius:99px;overflow:hidden;min-width:90px}
+.progress>i{display:block;height:100%;background:var(--grad);border-radius:99px;box-shadow:0 0 10px rgba(255,122,24,.55)}
+.btn{border:1px solid var(--line);background:rgba(255,255,255,.07);color:var(--ink);padding:8px 15px;border-radius:12px;font-weight:700;font-size:13px;display:inline-flex;align-items:center;gap:7px;justify-content:center;transition:all .15s ease;backdrop-filter:blur(10px)}
+.btn:hover{background:rgba(255,255,255,.13);border-color:rgba(255,255,255,.22)}
+.btn.primary{background:var(--grad);border-color:rgba(255,180,90,.5);color:#fff;box-shadow:0 8px 22px rgba(255,106,0,.32), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.primary:hover{background:linear-gradient(135deg,#ffa04d,#ff7400 55%,#f2540a);border-color:rgba(255,200,130,.6)}
+.btn.green{background:var(--grad);border-color:rgba(255,180,90,.5);color:#fff;box-shadow:0 8px 22px rgba(255,106,0,.32), inset 0 1px 0 rgba(255,255,255,.25)}
+.btn.green:hover{background:linear-gradient(135deg,#ffa04d,#ff7400 55%,#f2540a)}
+.btn.danger-ghost{color:#ff8a80}
+.btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.btn.sm{padding:5px 11px;font-size:12px;border-radius:9px}
+.linkbtn{background:none;border:0;color:#ffa04d;font-weight:800;font-size:13px;padding:4px}
+.linkbtn:hover{text-decoration:underline}
+/* forms */
+.field{margin-bottom:12px}
+.field label{display:block;font-size:12.5px;font-weight:700;color:#d8d8de;margin-bottom:5px}
+.input,select.input,textarea.input{width:100%;border:1px solid rgba(255,255,255,.13);border-radius:12px;padding:10px 12px;font-size:13.5px;background:rgba(255,255,255,.055);color:var(--ink);transition:border-color .15s, box-shadow .15s}
+.input::placeholder{color:rgba(235,235,245,.35)}
+select.input option{background:#1d1d23;color:var(--ink)}
+.input:focus{outline:none;border-color:rgba(255,150,60,.65);box-shadow:0 0 0 4px rgba(255,122,24,.18)}
+textarea.input{resize:vertical;line-height:1.45}
+.hint{font-size:11.5px;color:var(--mut2);margin-top:4px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.field label .mut2{color:var(--mut2)}
+/* stepper */
+.stepper{display:flex;align-items:center;gap:0;margin-bottom:16px;background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.03));backdrop-filter:blur(18px);border:1px solid var(--line);border-radius:var(--radius);padding:13px 18px;box-shadow:0 10px 30px rgba(0,0,0,.28)}
+.step{display:flex;align-items:center;gap:10px;background:none;border:0;text-align:left;color:var(--mut2)}
+.step .n{width:30px;height:30px;border-radius:50%;background:rgba(255,255,255,.08);border:1px solid var(--line2);color:var(--mut);font-weight:800;display:flex;align-items:center;justify-content:center;font-size:13px;flex:0 0 30px}
+.step.active{color:var(--ink)} .step.active .n{background:var(--grad);border-color:rgba(255,180,90,.5);color:#fff;box-shadow:0 6px 16px rgba(255,106,0,.35)}
+.step.done .n{background:rgba(255,122,24,.22);border-color:rgba(255,150,60,.45);color:#ffb26b}
+.step b{font-size:13.5px;display:block}.step span span{font-size:11.5px;color:var(--mut2)}
+.step-line{flex:1;height:2px;background:rgba(255,255,255,.10);margin:0 14px;border-radius:2px}
+.step-line.done{background:var(--grad)}
+/* campaign layout */
+.camp-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(320px,1fr);gap:18px;align-items:start}
+.phone-col{position:sticky;top:82px}
+.preview-badge{display:inline-flex;align-items:center;gap:7px;background:var(--grad);color:#fff;font-size:12px;font-weight:800;padding:7px 14px;border-radius:999px;margin-bottom:10px;box-shadow:0 8px 22px rgba(255,106,0,.35)}
+.phone-frame{width:min(350px,100%);margin:0 auto;background:#0c0c0e;border:1px solid rgba(255,255,255,.14);border-radius:44px;padding:11px;box-shadow:0 24px 60px rgba(0,0,0,.55),0 0 0 6px rgba(255,122,24,.06),0 18px 44px rgba(255,106,0,.14),inset 0 0 0 2px #26262c}
+.phone-screen{border-radius:34px;overflow:hidden;background:#ece5dd;display:flex;flex-direction:column;height:610px;max-height:72vh}
+.p-status{background:#128C7E;color:#e7f6f0;display:flex;justify-content:space-between;align-items:center;padding:7px 16px 3px;font-size:11px;font-weight:700}
+.p-status .ics{display:flex;gap:5px;align-items:center;font-size:9px}
+.p-head{background:linear-gradient(180deg,#0d6e63,#075E54);color:#fff;display:flex;align-items:center;gap:10px;padding:9px 12px 11px}
+.p-head .avatar{background:#fff;color:#075E54;width:36px;height:36px;flex-basis:36px;font-size:13px;box-shadow:none}
+.p-head .nm{font-weight:800;font-size:15px;display:flex;align-items:center;gap:5px}
+.verified{color:#25D366;background:#fff;border-radius:50%;width:14px;height:14px;display:inline-flex;align-items:center;justify-content:center;font-size:9px;font-weight:900}
+.p-head .onl{font-size:11.5px;color:#c9e8dd}
+.p-head .acts{margin-left:auto;display:flex;gap:16px;font-size:15px;color:#d9efe6}
+.p-chat{flex:1;min-height:0;overflow-y:auto;padding:14px 12px 12px;background-color:#ece5dd;background-image:radial-gradient(rgba(0,0,0,.045) 1px,transparent 1.4px),radial-gradient(rgba(7,94,84,.05) 1px,transparent 1.4px);background-size:22px 22px,34px 34px;background-position:0 0,8px 10px}
+.date-pill{align-self:center;background:#fff;color:#54656f;font-size:11px;font-weight:700;padding:5px 12px;border-radius:8px;box-shadow:0 1px 1px rgba(0,0,0,.12);width:fit-content;margin:0 auto 12px}
+.enc-pill{align-self:center;background:#fdf3c6;color:#6b5e1e;font-size:10.5px;padding:6px 10px;border-radius:8px;width:fit-content;margin:0 auto 14px;text-align:center;max-width:92%}
+.bubble{background:#d9fdd3;border-radius:10px;border-top-right-radius:2px;padding:7px 8px 5px;box-shadow:0 1px 1px rgba(0,0,0,.14);max-width:92%;margin-left:auto;font-size:14px;line-height:1.42;color:#111b21}
+.bubble .med{border-radius:8px;overflow:hidden;margin:-2px -2px 7px}
+.bubble .med img{width:100%;display:block;max-height:170px;object-fit:cover}
+.doc-pill{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.55);border-radius:8px;padding:9px 10px;margin-bottom:7px;font-size:12.5px;font-weight:700}
+.doc-ic{width:30px;height:34px;background:#e5484d;color:#fff;border-radius:4px;display:flex;align-items:center;justify-content:center;font-size:9px;font-weight:900;flex:0 0 30px}
+.tpl-head{background:rgba(255,255,255,.6);border-radius:7px;padding:7px 9px;font-weight:800;margin-bottom:6px;font-size:13.5px}
+.bubble .body{white-space:normal;word-break:break-word}
+.bubble .foot{color:#54656f;font-size:12px;margin-top:5px}
+.bubble .meta{display:flex;justify-content:flex-end;align-items:center;gap:4px;color:#667781;font-size:11px;margin-top:3px}
+.ticks{color:#53bdeb;font-weight:900;letter-spacing:-2px;font-size:12px}
+.ticks.grey{color:#8696a0}
+.bubble-btns{margin-top:7px;border-top:1px solid rgba(0,0,0,.14);margin-left:-8px;margin-right:-8px;margin-bottom:0}
+.bubble-btns button{width:100%;background:none;border:0;border-bottom:1px solid rgba(0,0,0,.1);padding:9px;color:#00a5f4;font-weight:700;font-size:13.5px}
+.bubble-btns button:last-child{border-bottom:0}
+.var-pill{background:#fff3bf;border:1px solid #f0c94a;color:#7a5b00;border-radius:6px;padding:0 5px;font-weight:800;font-size:.92em;white-space:nowrap}
+.resolved{background:rgba(7,94,84,.13);border-radius:5px;padding:0 4px;font-weight:700}
+.p-inputbar{background:#f0f2f5;padding:8px 10px;display:flex;gap:8px;align-items:center}
+.p-inputbar .fake{flex:1;background:#fff;border-radius:999px;padding:9px 14px;color:#8696a0;font-size:13px}
+.p-send{width:38px;height:38px;border-radius:50%;background:#00a884;color:#fff;display:flex;align-items:center;justify-content:center;font-size:15px;flex:0 0 38px}
+/* chat builder */
+.chat-box{display:flex;flex-direction:column;min-height:280px}
+.chat-msgs{flex:1;overflow-y:auto;padding:6px 2px 12px;display:flex;flex-direction:column;gap:11px;max-height:430px}
+.msg{max-width:84%;padding:11px 14px;border-radius:18px;font-size:13.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word}
+.msg.ai{background:rgba(255,255,255,.06);border:1px solid var(--line2);border-bottom-left-radius:5px;align-self:flex-start}
+.msg.user{background:var(--grad);color:#fff;border-bottom-right-radius:5px;align-self:flex-end;box-shadow:0 8px 20px rgba(255,106,0,.28)}
+.msg .who{font-size:10.5px;font-weight:900;text-transform:uppercase;letter-spacing:.05em;opacity:.6;margin-bottom:3px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 12px}
+.chip{border:1px solid rgba(255,150,60,.35);background:rgba(255,122,24,.10);color:#ffb26b;font-weight:700;font-size:12.5px;padding:7px 13px;border-radius:999px;transition:all .15s}
+.chip:hover{background:rgba(255,122,24,.22);color:#ffd2a3}
+.chat-input-row{display:flex;gap:9px;align-items:flex-end}
+.chat-input-row textarea{flex:1}
+.typing{display:inline-flex;gap:4px;align-items:center;color:var(--mut);font-size:12.5px;font-weight:700}
+.typing i{width:7px;height:7px;border-radius:50%;background:#ff9a3d;animation:blink 1s infinite}
+.typing i:nth-child(2){animation-delay:.15s}.typing i:nth-child(3){animation-delay:.3s}
+@keyframes blink{0%,100%{opacity:.25}50%{opacity:1}}
+.json-note{font-size:11.5px;color:#ffb26b;background:rgba(255,122,24,.08);border:1px dashed rgba(255,150,60,.35);border-radius:10px;padding:8px 10px;margin-top:8px;word-break:break-all}
+.drawer-toggle{width:100%;display:flex;justify-content:space-between;align-items:center;background:var(--glass);backdrop-filter:blur(14px);border:1px solid var(--line);border-radius:14px;padding:13px 15px;font-weight:800;font-size:13.5px;margin-top:14px;color:var(--ink)}
+.drawer{border:1px solid var(--line);border-top:0;border-radius:0 0 14px 14px;padding:16px;background:rgba(255,255,255,.03)}
+.btn-row-editor{display:grid;grid-template-columns:118px 1fr 1fr 32px;gap:8px;margin-bottom:8px;align-items:center}
+/* provider cards */
+.prov-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:14px}
+.prov-card{border:1.5px solid var(--line);border-radius:16px;padding:15px;background:rgba(255,255,255,.045);text-align:left;width:100%;color:var(--ink);transition:all .15s}
+.prov-card:hover{border-color:rgba(255,255,255,.22)}
+.prov-card.sel{border-color:rgba(255,150,60,.7);background:rgba(255,122,24,.10);box-shadow:0 0 0 4px rgba(255,122,24,.14), 0 10px 24px rgba(255,106,0,.12)}
+.prov-card b{font-size:14.5px}
+.prov-card p{margin:5px 0 0;font-size:12px;color:var(--mut);line-height:1.45}
+input[type=range]{width:100%;accent-color:var(--orange)}
+/* import */
+.import-tabs{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:12px}
+.itab{border:1px solid var(--line);background:rgba(255,255,255,.05);color:var(--mut);border-radius:11px;padding:9px;font-weight:800;font-size:12.5px}
+.itab.active{background:var(--grad);color:#fff;border-color:rgba(255,180,90,.5);box-shadow:0 6px 16px rgba(255,106,0,.3)}
+.dropzone{border:2px dashed rgba(255,150,60,.45);border-radius:14px;padding:22px;text-align:center;background:rgba(255,122,24,.06);color:#ffd9b3;font-size:13px}
+.dropzone.over{background:rgba(255,122,24,.16);border-color:#ff9a3d}
+.mapping-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;align-items:center;padding:9px 0;border-bottom:1px solid rgba(255,255,255,.06)}
+.mapping-row:last-child{border-bottom:0}
+.warn-box{background:rgba(255,204,2,.09);border:1px solid rgba(255,204,2,.32);color:#ffdf6b;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.ok-box{background:rgba(48,209,88,.10);border:1px solid rgba(48,209,88,.32);color:#6fe598;border-radius:12px;padding:10px 12px;font-size:12.5px;font-weight:600;margin-bottom:12px}
+.table-scroll{overflow:auto;max-height:340px;border:1px solid var(--line);border-radius:14px;background:rgba(0,0,0,.18)}
+.table-scroll table{border-collapse:collapse;font-size:13px;width:100%;min-width:640px}
+.table-scroll td{white-space:nowrap}
+.table-scroll th{position:sticky;top:0;background:rgba(38,38,44,.96);z-index:2;color:var(--mut2);text-align:left;font-size:11.5px;text-transform:uppercase;letter-spacing:.04em;padding:9px 10px;border-bottom:1px solid var(--line)}
+.table-scroll td{padding:10px;border-bottom:1px solid rgba(255,255,255,.055)}
+.table-scroll tr.row-sel td{background:rgba(255,122,24,.13)!important}
+.table-scroll tr{cursor:pointer}
+.table-scroll tbody tr:hover td{background:rgba(255,255,255,.04)}
+.valid{color:#4ade80;font-weight:800;font-size:11.5px}.invalid{color:#ffb340;font-weight:800;font-size:11.5px}
+.empty{text-align:center;color:var(--mut2);padding:26px 12px;font-size:13px}
+/* report */
+.filters{display:flex;gap:9px;flex-wrap:wrap;align-items:center}
+.filters .input{width:auto}
+.filters .grow{flex:1;min-width:180px}
+.metrics-strip{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:14px}
+.mini-kpi{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.028));backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:14px 16px;box-shadow:0 8px 26px rgba(0,0,0,.28)}
+.mini-kpi .l{font-size:12px;color:var(--mut);font-weight:700}.mini-kpi .v{font-size:22px;font-weight:800;margin-top:2px;letter-spacing:-.01em}
+/* settings */
+.mode-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:16px}
+.mode-card{border:1.5px solid var(--line);border-radius:16px;padding:17px;background:rgba(255,255,255,.045);width:100%;text-align:left;color:var(--ink);transition:all .15s}
+.mode-card.sel{border-color:rgba(255,150,60,.7);background:rgba(255,122,24,.10);box-shadow:0 0 0 4px rgba(255,122,24,.14)}
+.mode-card b{font-size:15px}.mode-card p{font-size:12.5px;color:var(--mut);line-height:1.5;margin:6px 0 0}
+.pwd-wrap{position:relative}.pwd-wrap .input{padding-right:64px}
+.pwd-eye{position:absolute;right:6px;top:50%;transform:translateY(-50%);background:none;border:0;font-size:12px;font-weight:800;color:#ffa04d;padding:6px}
+.test-result{font-size:12.5px;border-radius:11px;padding:10px 12px;margin-top:10px;font-weight:600;border:1px solid transparent}
+.test-result.ok{background:rgba(48,209,88,.11);color:#6fe598;border-color:rgba(48,209,88,.32)}
+.test-result.err{background:rgba(255,69,58,.12);color:#ff9d94;border-color:rgba(255,69,58,.35)}
+.test-result.busy{background:rgba(255,255,255,.07);color:var(--mut);border-color:var(--line2)}
+details.payload-ref{background:rgba(0,0,0,.42);border:1px solid var(--line2);color:rgba(235,235,245,.75);border-radius:14px;padding:13px 16px;font-size:12px;line-height:1.7;margin-top:14px}
+details.payload-ref summary{cursor:pointer;font-weight:800;color:#fff}
+details.payload-ref code{background:rgba(255,122,24,.16);padding:1px 6px;border-radius:5px;color:#ffb26b}
+.settings-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;align-items:start}
+/* modal/toast */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(8px);z-index:80;display:flex;align-items:center;justify-content:center;padding:18px}
+.modal{background:rgba(30,30,37,.92);backdrop-filter:blur(26px) saturate(180%);border:1px solid var(--line);border-radius:22px;max-width:560px;width:100%;max-height:88vh;overflow:auto;padding:24px;box-shadow:0 30px 80px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);color:var(--ink)}
+.modal h3{margin:0 0 4px;font-size:17px}
+.dispatch-item{display:flex;align-items:center;gap:10px;padding:9px 4px;border-bottom:1px solid rgba(255,255,255,.06);font-size:13px}
+.dispatch-item .st{margin-left:auto}
+#toasts{position:fixed;bottom:18px;right:18px;z-index:120;display:flex;flex-direction:column;gap:9px;max-width:360px}
+.toast{background:rgba(28,28,34,.92);backdrop-filter:blur(20px);border:1px solid rgba(255,150,60,.4);color:#ffe9d6;border-radius:14px;padding:12px 15px;font-size:13px;font-weight:700;box-shadow:0 14px 36px rgba(0,0,0,.45);animation:tin .25s ease}
+.toast.err{background:rgba(60,20,22,.94);border-color:rgba(255,69,58,.5);color:#ffd9d4}.toast.warn{background:rgba(52,40,8,.94);border-color:rgba(255,204,2,.45);color:#ffe9a8}
+@keyframes tin{from{transform:translateY(8px);opacity:0}}
+.spin{width:16px;height:16px;border:2px solid rgba(255,255,255,.2);border-top-color:#ffa04d;border-radius:50%;animation:sp .7s linear infinite;display:inline-block}
+@keyframes sp{to{transform:rotate(360deg)}}
+.mini-phone{width:min(330px,100%);margin:8px auto 0}
+.mini-phone .phone-screen{height:auto;max-height:520px}
+.footer-note{font-size:11.5px;color:var(--mut2);margin-top:10px;line-height:1.5}
+@media(max-width:1080px){
+ .kpi-grid{grid-template-columns:repeat(2,1fr)} .charts-row,.gw-grid,.camp-grid,.settings-grid{grid-template-columns:1fr}
+ .phone-col{position:static;order:-1}
+ .metrics-strip{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:720px){
+ #app{flex-direction:column}
+ #sidebar{width:100%;flex:none;height:auto;position:static;padding:12px}
+ .logo{padding:2px 4px 10px}
+ .brand-logo{max-width:170px}
+ .side-nav{display:flex;gap:6px;overflow-x:auto}.nav-btn{width:auto;white-space:nowrap}.side-foot{display:none}
+ .content{padding:16px 12px 32px} #topbar{padding:10px 14px}
+ .grid2,.grid3,.prov-grid,.mode-grid{grid-template-columns:1fr}
+ .import-tabs{grid-template-columns:repeat(2,1fr)}
+ .mapping-row{grid-template-columns:1fr}
+ .btn-row-editor{grid-template-columns:1fr 1fr}
+ .step span{display:none}
+}
+
+/* ===== enterprise layer ===== */
+/* ===== enterprise layer ===== */
+body{font-variant-numeric:tabular-nums}
+#sidebar{width:256px;flex-basis:256px;padding:18px 14px}
+.logo{padding:2px 4px 12px}
+.brand-logo{max-width:212px}
+.ws-switch{width:100%;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.055);border:1px solid var(--line2);border-radius:14px;padding:9px 11px;margin:2px 0 10px;color:var(--ink);text-align:left;transition:all .15s}
+.ws-switch:hover{background:rgba(255,255,255,.10);border-color:rgba(255,170,90,.3)}
+.ws-ic{width:34px;height:34px;border-radius:10px;overflow:hidden;flex:0 0 34px;background:#000;border:1px solid rgba(255,150,60,.35)}
+.ws-ic img{width:100%;height:100%;object-fit:cover;display:block}
+.ws-txt{flex:1;min-width:0}
+.ws-txt b{display:block;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ws-txt small{color:#ffa04d;font-size:9.5px;font-weight:800;letter-spacing:.09em}
+.ws-chev{color:var(--mut2);font-size:12px}
+.nav-sec{font-size:10.5px;font-weight:800;letter-spacing:.13em;color:rgba(235,235,245,.36);padding:13px 12px 6px}
+.nav-count{margin-left:auto;background:rgba(255,122,24,.16);border:1px solid rgba(255,150,60,.35);color:#ffb26b;font-size:11px;font-weight:800;padding:2px 8px;border-radius:999px;min-width:26px;text-align:center}
+.nav-btn{transition:all .15s}
+.plan-head{display:flex;justify-content:space-between;align-items:baseline;font-size:12px;color:var(--mut);margin-bottom:7px}
+.plan-head b{color:var(--ink);font-size:12.5px}
+.plan-bar{height:7px;border-radius:99px;background:rgba(255,255,255,.09);overflow:hidden;margin-bottom:9px}
+.plan-bar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s ease;box-shadow:0 0 10px rgba(255,122,24,.5)}
+.sys-ok{display:flex;align-items:center;gap:8px;margin-top:10px;padding-top:11px;border-top:1px solid rgba(255,255,255,.07);color:#5ee08c;font-weight:700;font-size:12px}
+.global-search{display:flex;align-items:center;gap:8px;background:rgba(255,255,255,.055);border:1px solid var(--line2);border-radius:12px;padding:0 12px;height:40px;flex:1;max-width:400px;color:var(--mut2);transition:all .15s}
+.global-search:focus-within{border-color:rgba(255,150,60,.55);box-shadow:0 0 0 4px rgba(255,122,24,.15)}
+.global-search input{flex:1;background:none;border:0;outline:none;color:var(--ink);font-size:13px;min-width:0;font-family:inherit}
+.global-search input::placeholder{color:rgba(235,235,245,.35)}
+.global-search kbd{font-size:10.5px;border:1px solid var(--line);border-bottom-width:2px;border-radius:5px;padding:1px 6px;color:var(--mut2);background:rgba(255,255,255,.05);font-family:inherit}
+.bell-wrap{position:relative}
+.icon-btn{position:relative;width:40px;height:40px;border-radius:12px;background:rgba(255,255,255,.055);border:1px solid var(--line2);color:var(--ink);font-size:16px;display:inline-flex;align-items:center;justify-content:center;transition:all .15s}
+.icon-btn:hover{background:rgba(255,255,255,.11);border-color:rgba(255,170,90,.35)}
+.bell-dot{position:absolute;top:8px;right:9px;width:8px;height:8px;border-radius:50%;background:#ff7a18;box-shadow:0 0 0 2px #141416}
+.bell-menu{position:absolute;right:0;top:calc(100% + 10px);width:min(350px,88vw);background:rgba(30,30,37,.97);backdrop-filter:blur(24px);border:1px solid var(--line);border-radius:16px;box-shadow:0 24px 60px rgba(0,0,0,.55);padding:10px;z-index:70}
+.bell-head{display:flex;align-items:center;justify-content:space-between;padding:6px 8px 10px;border-bottom:1px solid rgba(255,255,255,.07);margin-bottom:6px}
+.bell-item{padding:9px 8px;border-radius:10px;font-size:13px}
+.bell-item:hover{background:rgba(255,255,255,.05)}
+.bell-item b{display:block;font-size:13px}
+.bell-item small{color:var(--mut2);font-size:11.5px}
+#modePill{cursor:pointer}
+.page-toolbar{display:flex;align-items:center;gap:9px;margin-bottom:14px;flex-wrap:wrap}
+.pt-chip{display:inline-flex;align-items:center;gap:7px;background:var(--glass);border:1px solid var(--line2);border-radius:999px;padding:7px 13px;font-size:12.5px;font-weight:700;color:var(--mut)}
+.kpi{transition:border-color .2s}
+.kpi:hover{border-color:rgba(255,170,90,.3)}
+.kpi-spark{margin-top:12px;height:34px}
+.kpi-spark svg{width:100%;height:34px;display:block}
+.chart-head{display:flex;align-items:flex-start;gap:12px}
+.seg{display:flex;background:rgba(255,255,255,.06);border:1px solid var(--line2);border-radius:10px;padding:3px;margin-left:auto;flex:0 0 auto}
+.seg button{border:0;background:transparent;color:var(--mut);font-weight:800;font-size:12px;padding:6px 12px;border-radius:8px;transition:all .15s}
+.seg button.active{background:var(--grad);color:#fff;box-shadow:0 4px 12px rgba(255,106,0,.3)}
+.gw-sharebar{height:6px;background:rgba(255,255,255,.08);border-radius:99px;margin:11px 0 9px;overflow:hidden}
+.gw-sharebar i{display:block;height:100%;background:var(--grad);border-radius:99px;transition:width .5s}
+.gw-actions{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.camp-search-input{width:185px}
+.recent-tools{display:flex;gap:9px;align-items:center;flex-wrap:nowrap;flex:0 0 auto}
+.recent-tools .input{flex:0 0 auto}
+select.camp-gw-sel{width:150px}
+.save-state{font-size:12px;color:#5ee08c;font-weight:700;white-space:nowrap;margin-left:12px}
+.map-head{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;font-size:10.5px;font-weight:800;letter-spacing:.07em;text-transform:uppercase;color:var(--mut2);padding:4px 0 8px;border-bottom:1px solid var(--line)}
+.cust-search.input{width:175px;padding:8px 11px}
+.pager{display:flex;align-items:center;gap:12px;justify-content:flex-end;margin-top:14px;color:var(--mut);font-size:12.5px;font-weight:700}
+.health-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-bottom:14px}
+.health-card{background:linear-gradient(165deg,rgba(255,255,255,.07),rgba(255,255,255,.028));backdrop-filter:blur(16px);border:1px solid var(--line);border-radius:16px;padding:15px 17px;box-shadow:0 8px 26px rgba(0,0,0,.26)}
+.health-card span{display:block;font-size:10.5px;text-transform:uppercase;letter-spacing:.08em;color:var(--mut2);font-weight:800}
+.health-card b{display:block;font-size:17px;margin:4px 0 2px;letter-spacing:-.01em}
+.health-card small{color:var(--mut);font-size:12px}
+.danger-zone{border-color:rgba(255,69,58,.32)!important;background:linear-gradient(165deg,rgba(255,69,58,.08),rgba(255,255,255,.025))!important}
+.btn:active{transform:scale(.98)}
+:focus-visible{outline:2px solid rgba(255,150,60,.65);outline-offset:2px}
+@media(max-width:1180px){
+ #sidebar{width:218px;flex-basis:218px}
+ .brand-logo{max-width:172px}
+}
+@media(max-width:980px){
+ .global-search{display:none}
+}
+@media(max-width:720px){
+ #sidebar{width:100%;flex:none}
+ .save-state{display:none}
+ .health-grid{grid-template-columns:1fr}
+ .map-head{display:none}
+ .camp-search-input{width:150px}
+ .recent-tools{flex-wrap:wrap}
+}
+</style>
+
+<div id="app">
+  <aside id="sidebar">
+    <div class="logo"><img class="brand-logo" src="src/images/vaallink-logo.png" alt="Vaallink — WhatsApp Marketing Platform"></div>
+    <button class="ws-switch" id="wsSwitchBtn" type="button"><span class="ws-ic"><img src="src/images/vaallink-icon.png" alt=""></span><span class="ws-txt"><b>Vaallink Workspace</b><small>ENTERPRISE PLAN</small></span><span class="ws-chev">▾</span></button>
+    <nav class="side-nav">
+      <div class="nav-sec">MAIN MENU</div><button class="nav-btn active" data-view="dashboard"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>Dashboard</button>
+      <button class="nav-btn" data-view="campaign"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m3 11 18-7-4 16-6-4-8-5z"/><path d="M11 16v5"/></svg>Campaign<span class="nav-count" id="navCampCount">0</span></button>
+      <button class="nav-btn" data-view="report"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Report<span class="nav-count" id="navLogCount">0</span></button>
+      <div class="nav-sec">ADMINISTRATION</div><button class="nav-btn" data-view="settings"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 0 0 .3 1.9l.1.1a2 2 0 1 1-2.8 2.8l-.1-.1a1.7 1.7 0 0 0-1.9-.3 1.7 1.7 0 0 0-1 1.5V21a2 2 0 1 1-4 0v-.1a1.7 1.7 0 0 0-1-1.6 1.7 1.7 0 0 0-1.9.3l-.1.1a2 2 0 1 1-2.8-2.8l.1-.1a1.7 1.7 0 0 0 .3-1.9 1.7 1.7 0 0 0-1.5-1H3a2 2 0 1 1 0-4h.1a1.7 1.7 0 0 0 1.6-1 1.7 1.7 0 0 0-.3-1.9l-.1-.1a2 2 0 1 1 2.8-2.8l.1.1a1.7 1.7 0 0 0 1.9.3h0a1.7 1.7 0 0 0 1-1.5V3a2 2 0 1 1 4 0v.1a1.7 1.7 0 0 0 1 1.5h0a1.7 1.7 0 0 0 1.9-.3l.1-.1a2 2 0 1 1 2.8 2.8l-.1.1a1.7 1.7 0 0 0-.3 1.9v0a1.7 1.7 0 0 0 1.5 1H21a2 2 0 1 1 0 4h-.1a1.7 1.7 0 0 0-1.5 1z"/></svg>Settings</button>
+    </nav>
+    <div class="side-foot"><div class="plan-head"><span>Message credits</span><b id="planUsed">—</b></div><div class="plan-bar"><i id="planBar" style="width:0%"></i></div><div class="row"><span>Enterprise plan</span><b id="planPct" style="color:#ffb26b">—</b></div><div class="row"><span>Gateway WATI</span><span><span class="dot" id="sideWatiDot"></span></span></div><div class="row"><span>Gateway WAHA</span><span><span class="dot" id="sideWahaDot"></span></span></div><div class="row"><span>Mode</span><b id="sideModeTxt" style="color:#fff">Demo</b></div><div class="sys-ok"><span class="dot on"></span>All systems operational</div></div>
+  </aside>
+
+  <div id="mainwrap">
+    <header id="topbar">
+      <div>
+        <h1 id="viewTitle">Dashboard</h1>
+        <p id="viewSub">Messaging performance at a glance</p>
+      </div>
+      <div class="global-search"><span>⌕</span><input id="globalSearch" placeholder="Search campaigns, customers, phone numbers…" aria-label="Global search"><kbd>/</kbd></div>
+      <div class="top-right">
+        <span class="gw-ind"><span class="dot" id="headWatiDot"></span>WATI</span>
+        <span class="gw-ind"><span class="dot" id="headWahaDot"></span>WAHA</span>
+        <div class="bell-wrap"><button class="icon-btn" id="bellBtn" aria-label="Notifications">🔔<span class="bell-dot" id="bellDot"></span></button><div class="bell-menu hidden" id="bellMenu"></div></div><span class="mode-pill demo" id="modePill" title="Click to switch Demo / Live mode">Demo Mode</span>
+        <span class="biz-chip"><span class="avatar" id="headAvatar">BK</span><span id="headBizName">Vaallink Store</span></span>
+      </div>
+    </header>
+
+    <main class="content">
+      <!-- ============ DASHBOARD ============ -->
+      <section id="view-dashboard">
+        <div class="page-toolbar"><span class="pt-chip">📅 Last 14 days</span><span class="pt-chip">All gateways</span><span class="pt-chip">All statuses</span><span style="margin-left:auto;display:flex;gap:9px;flex-wrap:wrap"><button class="btn" id="dashExportBtn">⬇ Export report</button><button class="btn primary" id="dashNewTopBtn">+ New campaign</button></span></div>
+        <div class="kpi-grid">
+          <div class="card kpi"><div class="kpi-icon">↗</div><div class="label">Total Messages Sent</div><div class="val" id="kpiSent">—</div><div class="trend" id="kpiSentTrend">—</div><div class="kpi-spark" id="sparkSent"></div></div>
+          <div class="card kpi"><div class="kpi-icon">✓✓</div><div class="label">Delivery Rate</div><div class="val" id="kpiDeliv">—</div><div class="trend" id="kpiDelivTrend">—</div><div class="kpi-spark" id="sparkDeliv"></div></div>
+          <div class="card kpi"><div class="kpi-icon">👁</div><div class="label">Read Rate</div><div class="val" id="kpiRead">—</div><div class="trend" id="kpiReadTrend">—</div><div class="kpi-spark" id="sparkRead"></div></div>
+          <div class="card kpi"><div class="kpi-icon">🎯</div><div class="label">Total Campaigns Run</div><div class="val" id="kpiCamp">—</div><div class="trend" id="kpiCampTrend">—</div><div class="kpi-spark" id="sparkCamp"></div></div>
+        </div>
+
+        <div class="charts-row">
+          <div class="card">
+            <div class="chart-head"><div><h3 id="trendTitle">7-Day Messaging Trend</h3><div class="sub">Sent, delivered and read counts per day</div></div><div class="seg"><button id="trendRange7" class="active" type="button">7D</button><button id="trendRange14" type="button">14D</button></div></div>
+            <div id="trendChart" style="margin-top:10px"></div>
+            <div class="legend"><span><i style="background:#ff7a18"></i>Sent</span><span><i style="background:linear-gradient(135deg,#2bd98a,#059669)"></i>Delivered</span><span><i style="background:#5eb1ff"></i>Read</span></div>
+          </div>
+          <div class="card">
+            <h3>Delivery Status Breakdown</h3><div class="sub">All messages, all gateways</div>
+            <div class="donut-wrap" style="margin-top:14px">
+              <div id="donutChart"></div>
+              <div class="donut-legend" id="donutLegend" style="flex:1"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="gw-grid">
+          <div class="card">
+            <div class="gw-head"><div class="gw-logo" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">W</div><div><h3>WATI — Official API</h3><div class="sub">WhatsApp Business Platform</div></div><span style="margin-left:auto" id="dashWatiStatus"></span></div>
+            <div style="margin-top:10px">
+              <div class="kv"><span>Connection</span><b id="dashWatiConn">—</b></div>
+              <div class="kv"><span>Endpoint host</span><b id="dashWatiHost">—</b></div>
+              <div class="kv"><span>Template</span><b id="dashWatiTpl">—</b></div>
+              <div class="kv"><span>Messages via WATI</span><b id="dashWatiCount">—</b></div><div class="gw-sharebar"><i id="dashWatiShare" style="width:0%"></i></div><div class="gw-actions"><button class="btn sm" data-gotosettings>Manage connection</button><span class="hint" id="dashWatiHealth" style="margin-top:0"></span></div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="gw-head"><div class="gw-logo" style="background:linear-gradient(135deg,#2bd98a,#059669)">WA</div><div><h3>WAHA — Self-Hosted</h3><div class="sub">WhatsApp HTTP API</div></div><span style="margin-left:auto" id="dashWahaStatus"></span></div>
+            <div style="margin-top:10px">
+              <div class="kv"><span>Session</span><b id="dashWahaSession">—</b></div>
+              <div class="kv"><span>Connection</span><b id="dashWahaConn">—</b></div>
+              <div class="kv"><span>Base URL</span><b id="dashWahaBase">—</b></div>
+              <div class="kv"><span>Messages via WAHA</span><b id="dashWahaCount">—</b></div><div class="gw-sharebar"><i id="dashWahaShare" style="width:0%"></i></div><div class="gw-actions"><button class="btn sm" data-gotosettings>Manage connection</button><span class="hint" id="dashWahaHealth" style="margin-top:0"></span></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+            <div><h3>Recent Campaigns</h3><div class="sub">Latest sends across both gateways</div></div>
+            <span class="recent-tools" style="margin-left:auto"><input class="input camp-search-input" id="recentSearch" placeholder="Search campaigns…"><select class="input camp-gw-sel" id="recentGwSel"><option value="">All gateways</option><option value="WATI">WATI</option><option value="WAHA">WAHA</option></select><button class="btn primary" id="dashNewCampBtn">+ New Campaign</button></span>
+          </div>
+          <div style="overflow-x:auto;margin-top:8px">
+            <table class="tbl"><thead><tr><th>Campaign</th><th>Gateway</th><th>Recipients</th><th style="min-width:150px">Delivery Progress</th><th>Status</th><th>Date / Time</th><th></th></tr></thead>
+            <tbody id="recentCampBody"></tbody></table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ CAMPAIGN ============ -->
+      <section id="view-campaign" class="hidden">
+        <div class="stepper">
+          <button class="step active" id="stepBtn1"><span class="n">1</span><span><b>AI Message Builder</b><span>Describe it, the AI drafts it</span></span></button>
+          <div class="step-line" id="stepLine"></div>
+          <button class="step" id="stepBtn2"><span class="n">2</span><span><b>Audience &amp; Send</b><span>Import, map variables, dispatch</span></span></button>
+          <span class="save-state" id="saveStateTxt">✓ All changes saved</span><button class="btn" id="newDraftBtn" style="margin-left:auto">↻ New draft</button>
+        </div>
+
+        <div class="camp-grid">
+          <div>
+            <!-- STEP 1 -->
+            <div id="step1Panel">
+              <div class="card chat-box">
+                <h3>AI Campaign Assistant</h3><div class="sub">Describe your campaign in plain English — the assistant returns a ready template and updates the phone preview instantly.</div>
+                <div class="chips" style="margin-top:12px">
+                  <button class="chip">Festival Sale 20% Off</button>
+                  <button class="chip">Abandoned Cart Reminder</button>
+                  <button class="chip">Event Invitation</button>
+                  <button class="chip">Appointment Confirmation</button>
+                </div>
+                <div class="chat-msgs" id="chatMsgs"></div>
+                <div id="typingRow" class="hidden" style="padding:4px 2px 8px"><span class="typing">AI is composing <i></i><i></i><i></i></span></div>
+                <div class="chat-input-row">
+                  <textarea class="input" id="chatInput" rows="3" placeholder="e.g. Write a short festive offer for returning customers with their name, a 25% discount code and a Shop Now button"></textarea>
+                  <button class="btn primary" id="chatSendBtn" style="padding:12px 18px">Send ➤</button>
+                </div>
+                <div class="hint">Tip: try “make it shorter”, “add emojis”, “make it more formal”, or ask for a payment reminder.</div>
+              </div>
+
+              <button class="drawer-toggle" id="quickToggle"><span>✎ Quick Edit — manual editor</span><span id="quickChevron">▾</span></button>
+              <div class="drawer hidden" id="quickDrawer">
+                <div class="grid2">
+                  <div class="field"><label>Header type</label>
+                    <select class="input" id="qHeaderType"><option value="none">None</option><option value="image">Image</option><option value="text">Text header</option><option value="document">Document</option></select></div>
+                  <div class="field" id="qMediaWrap"><label>Media URL (image)</label><input class="input" id="qMediaUrl" placeholder="https://…/banner.jpg"></div>
+                </div>
+                <div class="field hidden" id="qHeaderTextWrap"><label>Header text</label><input class="input" id="qHeaderContent" placeholder="e.g. 🎉 Festival Sale is LIVE"></div>
+                <div class="field"><label>Message body <span class="mut2" id="qBodyCount"></span></label>
+                  <textarea class="input" id="qBody" rows="6"></textarea>
+                  <div class="hint">WhatsApp formatting: *bold*, _italic_, ~strikethrough~. Dynamic variables are highlighted in the preview.</div></div>
+                <div class="field"><label>Footer (optional)</label><input class="input" id="qFooter" placeholder="e.g. Vaallink · Reply STOP to opt out"></div>
+                <div class="field"><label>Buttons</label><div id="qButtons"></div>
+                  <button class="btn sm" id="qAddBtn">+ Add button</button></div>
+              </div>
+
+              <div style="display:flex;justify-content:flex-end;margin-top:16px">
+                <button class="btn primary" id="toStep2Btn" style="padding:13px 22px;font-size:14px">Next: Import Audience &amp; Send →</button>
+              </div>
+            </div>
+
+            <!-- STEP 2 -->
+            <div id="step2Panel" class="hidden">
+              <div class="card" style="margin-bottom:14px">
+                <h3>Campaign details &amp; gateway</h3><div class="sub">Choose how this campaign will be delivered.</div>
+                <div class="field" style="margin-top:12px"><label>Campaign name</label><input class="input" id="campNameInput" placeholder="e.g. Festival Sale 20% Off"></div>
+                <div class="prov-grid">
+                  <button class="prov-card" id="provWati"><b>WATI · Official API</b><p>Approved template messages via the WhatsApp Business Platform. Requires a template name.</p></button>
+                  <button class="prov-card" id="provWaha"><b>WAHA · Self-Hosted</b><p>Text or image messages through your WAHA session, with a delay between sends to avoid rate limits.</p></button>
+                </div>
+                <div id="watiFields" class="hidden">
+                  <div class="field"><label>Template name (approved in WATI)</label><input class="input" id="campWatiTemplate" placeholder="offer_2026"><div class="hint">Parameters from your variable mapping are sent as template parameters.</div></div>
+                </div>
+                <div id="wahaFields">
+                  <div class="grid2">
+                    <div class="field"><label>WAHA session name</label><input class="input" id="campWahaSession"></div>
+                    <div class="field"><label>Delay between messages: <b id="delayVal">3s</b></label><input type="range" id="campDelay" min="2" max="10" step="1" value="3"><div class="hint">2–10 seconds between sends (live mode).</div></div>
+                  </div>
+                </div>
+              </div>
+
+              <div class="card" style="margin-bottom:14px">
+                <h3>Import audience</h3><div class="sub">Upload or paste a spreadsheet with <b>any</b> columns — phone, name, coupon, order_id, city, and your own custom fields.</div>
+                <div class="import-tabs" style="margin-top:12px">
+                  <button class="itab active" data-itab="upload">⬆ Upload CSV</button>
+                  <button class="itab" data-itab="paste">▦ Paste data</button>
+                  <button class="itab" data-itab="manual">✎ Manual add</button>
+                  <button class="itab" data-itab="sample">★ Sample data</button>
+                </div>
+                <div id="itab-upload">
+                  <div class="dropzone" id="dropZone">Drag &amp; drop your .csv file here, or <button class="linkbtn" id="browseBtn" type="button">browse files</button><input type="file" id="fileInput" accept=".csv,.txt,.tsv" class="hidden"></div>
+                  <div class="hint">First row is treated as the header row. Quoted cells with commas are supported.</div>
+                </div>
+                <div id="itab-paste" class="hidden">
+                  <textarea class="input" id="pasteData" rows="5" placeholder="Paste rows from Excel / Google Sheets — comma or tab separated, header row first.&#10;phone,name,coupon,order_id,city&#10;+919876543210,Arjun Mehta,FEST25,ORD-8841,Mumbai"></textarea>
+                  <div style="margin-top:8px"><button class="btn" id="pasteImportBtn">Import pasted data</button></div>
+                </div>
+                <div id="itab-manual" class="hidden">
+                  <div class="grid2">
+                    <div class="field"><label>Customer name</label><input class="input" id="manName" placeholder="e.g. Arjun Mehta"></div>
+                    <div class="field"><label>Phone (with country code)</label><input class="input" id="manPhone" placeholder="+919876543210"></div>
+                  </div>
+                  <div class="grid3" id="manExtraFields"></div>
+                  <button class="btn" id="manAddBtn">+ Add contact</button>
+                  <span class="hint" id="manHint"></span>
+                </div>
+                <div id="itab-sample" class="hidden">
+                  <p style="font-size:13px;color:var(--mut);margin:2px 0 10px">Loads 6 realistic contacts with columns: phone, name, coupon, order_id, city, discount — perfect for an instant test send.</p>
+                  <button class="btn green" id="sampleBtn">★ Load 6 sample contacts</button>
+                </div>
+                <div id="importSummary" style="margin-top:12px"></div>
+              </div>
+
+              <div class="card" style="margin-bottom:14px" id="mappingCard">
+                <h3>Variable mapping</h3><div class="sub">Every variable in your message, mapped to a column of your imported data, with a fallback when a cell is blank.</div>
+                <div id="mappingBody" style="margin-top:8px"><div class="empty">Import contacts to map your message variables.</div></div>
+                <div id="mappingWarn"></div>
+              </div>
+
+              <div class="card" style="margin-bottom:14px">
+                <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap">
+                  <div><h3>Customers</h3><div class="sub" id="custSummary">No contacts imported yet.</div></div>
+                  <span style="margin-left:auto;display:flex;gap:8px;align-items:center;flex-wrap:wrap"><input class="input cust-search" id="custSearch" placeholder="Search customers…">
+                    <button class="btn sm" id="selAllBtn">Select all</button>
+                    <button class="btn sm" id="selNoneBtn">Deselect all</button>
+                  </span>
+                </div>
+                <div class="table-scroll" style="margin-top:12px" id="custTableWrap"><div class="empty">Your imported customers will appear here.<br>Click a row to preview that customer’s personalized message in the phone.</div></div>
+              </div>
+
+              <div id="sendWarn"></div>
+              <div style="display:flex;gap:10px;justify-content:space-between;flex-wrap:wrap">
+                <button class="btn" id="backStep1Btn" style="padding:12px 18px">← Back to message builder</button>
+                <button class="btn green" id="sendCampBtn" style="padding:13px 24px;font-size:14px" disabled>Send Campaign</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PHONE -->
+          <div class="phone-col">
+            <div style="text-align:center"><span class="preview-badge" id="phoneBadge">Template Preview</span></div>
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <div class="p-status"><span id="pClock">9:41</span><span class="ics"><span>▂▄▅</span><span>📶</span><span>🔋</span></span></div>
+                <div class="p-head">
+                  <span class="avatar" id="pAvatar">BK</span>
+                  <div><div class="nm"><span id="pBizName">Vaallink Store</span><span class="verified">✓</span></div><div class="onl" id="pOnline">online</div></div>
+                  <div class="acts"><span>📞</span><span>⋮</span></div>
+                </div>
+                <div class="p-chat" id="pChat"></div>
+                <div class="p-inputbar"><span class="fake">Message</span><span class="p-send">➤</span></div>
+              </div>
+            </div>
+            <p class="hint" style="text-align:center;margin-top:9px" id="phoneHint">Live preview — edit the message on the left and watch it update here.</p>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ REPORT ============ -->
+      <section id="view-report" class="hidden">
+        <div class="metrics-strip">
+          <div class="mini-kpi"><div class="l">Total Sent</div><div class="v" id="rTotal">0</div></div>
+          <div class="mini-kpi"><div class="l">Delivered</div><div class="v" id="rDeliv" style="color:#4ade80">0</div></div>
+          <div class="mini-kpi"><div class="l">Read</div><div class="v" id="rRead" style="color:#7db8ff">0</div></div>
+          <div class="mini-kpi"><div class="l">Failed</div><div class="v" id="rFail" style="color:#ff8a80">0</div></div>
+        </div>
+        <div class="card">
+          <div class="filters">
+            <input class="input grow" id="repSearch" placeholder="Search name, phone or message…">
+            <select class="input" id="repCampSel"><option value="">All campaigns</option></select>
+            <select class="input" id="repGwSel"><option value="">All gateways</option><option value="WATI">WATI</option><option value="WAHA">WAHA</option></select>
+            <select class="input" id="repStatusSel"><option value="">All statuses</option><option>Sent</option><option>Delivered</option><option>Read</option><option>Failed</option></select>
+            <button class="btn primary" id="repExportBtn">⬇ Export CSV</button>
+          </div>
+          <div class="hint" id="repCountTxt" style="margin:9px 0 2px"></div>
+          <div style="overflow-x:auto">
+            <table class="tbl"><thead><tr><th>Timestamp</th><th>Customer</th><th>Phone</th><th>Campaign</th><th>Gateway</th><th>Status</th><th>Response / Error</th><th></th></tr></thead>
+            <tbody id="repBody"></tbody></table>
+          </div>
+          <div id="repEmpty" class="empty hidden">No logs match these filters yet.</div><div class="pager"><button class="btn sm" id="repPrev">← Previous</button><span id="repPageInfo"></span><button class="btn sm" id="repNext">Next →</button></div>
+        </div>
+      </section>
+
+      <!-- ============ SETTINGS ============ -->
+      <section id="view-settings" class="hidden">
+        <div class="health-grid"><div class="health-card"><span>Environment</span><b id="hmMode">Demo (Simulation)</b><small>Live sends are off unless you switch modes</small></div><div class="health-card"><span>WATI connection</span><b id="hmWati">Demo</b><small id="hmWatiSub">Official WhatsApp Business API</small></div><div class="health-card"><span>WAHA session</span><b id="hmWaha">Demo</b><small id="hmWahaSub">Self-hosted WhatsApp HTTP API</small></div></div>
+        <div class="mode-grid">
+          <button class="mode-card" id="modeDemoCard"><b>🟡 Simulation / Demo Mode</b><p>Default. Simulates realistic API latency and delivery/read outcomes — no credentials needed. Perfect for testing campaigns end-to-end.</p></button>
+          <button class="mode-card" id="modeLiveCard"><b>🟢 Live API Mode</b><p>Sends real HTTP requests to your configured WATI or WAHA server using the provider payloads below. Browser-to-server CORS / reachability rules apply — a small proxy server is recommended for production.</p></button>
+        </div>
+
+        <div class="settings-grid">
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <h3>Business profile</h3><div class="sub">Shown in the WhatsApp preview header.</div>
+              <div class="field" style="margin-top:12px"><label>Business display name</label><input class="input" id="setBizName"></div>
+              <div class="field"><label>Profile avatar URL (optional)</label><input class="input" id="setAvatarUrl" placeholder="https://…/logo.png"><div class="hint">Leave empty to show initials.</div></div>
+              <div class="field"><label>Default country code</label><input class="input" id="setCountryCode" placeholder="+91"></div>
+            </div>
+
+            <div class="card danger-zone">
+              <h3>Demo data</h3><div class="sub">Campaigns, logs, your draft and settings are stored locally in this browser.</div>
+              <div style="display:flex;gap:9px;margin-top:12px;flex-wrap:wrap">
+                <button class="btn danger-ghost" id="resetDataBtn">Reset all demo data</button>
+              </div>
+              <p class="footer-note">API tokens below are stored only in this browser’s localStorage (demo app). For a production SaaS, keep tokens on a server-side proxy — never in client code served to the public.</p>
+            </div>
+          </div>
+
+          <div>
+            <div class="card" style="margin-bottom:14px">
+              <div class="gw-head"><div class="gw-logo" style="background:linear-gradient(135deg,#0a84ff,#5e5ce6)">W</div><div><h3>WATI Configuration</h3><div class="sub">Official WhatsApp Business API</div></div><span style="margin-left:auto" id="setWatiStatus"></span></div>
+              <div class="field" style="margin-top:14px"><label>API endpoint URL</label><input class="input" id="setWatiEndpoint" placeholder="https://live-server-XXXX.wati.io"><div class="hint">Your WATI workspace server URL.</div></div>
+              <div class="field"><label>Bearer access token</label>
+                <div class="pwd-wrap"><input type="password" class="input" id="setWatiToken" placeholder="Paste WATI access token" autocomplete="off"><button type="button" class="pwd-eye" data-eye="setWatiToken">Show</button></div></div>
+              <div class="field"><label>Default broadcast / template name</label><input class="input" id="setWatiTemplate" placeholder="offer_2026"></div>
+              <button class="btn" id="watiTestBtn">Test Connection</button>
+              <div id="watiTestResult" class="test-result hidden"></div>
+            </div>
+
+            <div class="card">
+              <div class="gw-head"><div class="gw-logo" style="background:linear-gradient(135deg,#2bd98a,#059669)">WA</div><div><h3>WAHA Configuration</h3><div class="sub">WhatsApp HTTP API (self-hosted)</div></div><span style="margin-left:auto" id="setWahaStatus"></span></div>
+              <div class="field" style="margin-top:14px"><label>WAHA base URL</label><input class="input" id="setWahaBase" placeholder="http://localhost:3000"></div>
+              <div class="grid2">
+                <div class="field"><label>Session name</label><input class="input" id="setWahaSession" placeholder="default"></div>
+                <div class="field"><label>Default message delay (seconds)</label><input class="input" id="setWahaDelay" type="number" min="0" max="30" step="1"></div>
+              </div>
+              <div class="field"><label>API key <span class="mut2">(X-Api-Key, optional)</span></label>
+                <div class="pwd-wrap"><input type="password" class="input" id="setWahaKey" placeholder="WAHA API key" autocomplete="off"><button type="button" class="pwd-eye" data-eye="setWahaKey">Show</button></div></div>
+              <button class="btn" id="wahaTestBtn">Test Connection / Check Session</button>
+              <div id="wahaTestResult" class="test-result hidden"></div>
+            </div>
+          </div>
+        </div>
+
+        <div style="display:flex;justify-content:flex-end;margin-top:16px">
+          <button class="btn primary" id="saveSettingsBtn" style="padding:12px 22px">Save settings</button>
+        </div>
+
+        <details class="payload-ref">
+          <summary>Live-mode provider payload reference</summary>
+          <div style="margin-top:8px">
+            <div><code>POST WATI-endpoint + /api/v1/sendTemplateMessage?whatsappNumber=PHONE</code> — Headers: Authorization Bearer token. Body: template_name, broadcast_name, parameters (name/value pairs from your mapping).</div>
+            <div><code>POST WATI-endpoint + /api/v1/sendSessionMessage/PHONE?messageText=ENCODED</code> — session text message within the 24h window.</div>
+            <div><code>POST WAHA-base + /api/sendText</code> — Headers: X-Api-Key. Body: session, chatId = digitsOnlyPhone@c.us, text.</div>
+            <div><code>POST WAHA-base + /api/sendImage</code> — Body: session, chatId, file.url = media URL, caption = resolved message.</div>
+          </div>
+        </details>
+      </section>
+    </main>
+  </div>
+</div>
+
+<!-- Dispatch modal -->
+<div class="modal-bg hidden" id="dispatchModal">
+  <div class="modal">
+    <h3 id="dispatchTitle">Sending campaign…</h3>
+    <div class="sub" id="dispatchSub" style="color:var(--mut);font-size:12.5px">Dispatching sequentially through the selected gateway.</div>
+    <div class="progress" style="margin:14px 0 6px;height:10px"><i id="dispatchBar" style="width:0%"></i></div>
+    <div id="dispatchCount" style="font-size:12.5px;font-weight:700;color:var(--mut)"></div>
+    <div id="dispatchList" style="margin-top:8px;max-height:340px;overflow:auto"></div>
+    <div style="display:flex;gap:9px;justify-content:flex-end;margin-top:16px">
+      <button class="btn hidden" id="dispatchViewReport">View Report</button>
+      <button class="btn primary" id="dispatchClose" disabled>Close</button>
+    </div>
+  </div>
+</div>
+
+<!-- Message preview modal -->
+<div class="modal-bg hidden" id="previewModal">
+  <div class="modal" style="max-width:430px">
+    <h3 id="previewTitle">Message preview</h3>
+    <div class="sub" id="previewSub" style="color:var(--mut);font-size:12.5px"></div>
+    <div class="mini-phone"><div class="phone-frame"><div class="phone-screen" style="height:auto">
+      <div class="p-head"><span class="avatar" id="prevAvatar">BK</span><div><div class="nm"><span id="prevBizName">Business</span><span class="verified">✓</span></div><div class="onl">online</div></div></div>
+      <div class="p-chat" id="prevChat" style="flex:none"></div>
+    </div></div></div>
+    <div style="display:flex;justify-content:flex-end;margin-top:16px"><button class="btn primary" id="previewClose">Close</button></div>
+  </div>
+</div>
+
+<div id="toasts"></div>
+
+<script>
+/* ================= helpers ================= */
+const $ = id => document.getElementById(id);
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const esc = s => String(s == null ? "" : s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+const uid = () => Math.random().toString(36).slice(2,9) + Date.now().toString(36).slice(-4);
+function initials(name){ const p = String(name||"B").trim().split(/\s+/); return ((p[0]||"B")[0] + (p[1] ? p[1][0] : "")).toUpperCase(); }
+function fmtDT(ts){ const d=new Date(ts); return d.toLocaleDateString(undefined,{day:"numeric",month:"short"}) + " · " + d.toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}); }
+function fmtTime(ts){ return new Date(ts).toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"}).replace(/\s?[AP]M/i,""); }
+function isE164(phone){ const p = String(phone||"").replace(/[\s\-\(\)]/g,""); return /^\+[1-9]\d{7,14}$/.test(p); }
+function toast(msg, type){
+  const t = document.createElement("div"); t.className = "toast" + (type==="err" ? " err" : type==="warn" ? " warn" : "");
+  t.textContent = msg; $("toasts").appendChild(t);
+  setTimeout(() => { t.style.opacity = "0"; t.style.transition = "opacity .3s"; setTimeout(() => t.remove(), 320); }, 3600);
+}
+
+/* ================= state ================= */
+const LS_KEY = "wa_campaign_mgr_v1";
+let S = null;
+function defaultSettings(){
+  return {
+    mode: "demo",
+    bizName: "Vaallink Store", avatarUrl: "", countryCode: "+91",
+    wati: { endpoint: "https://live-server-1234.wati.io", token: "", template: "festival_offer_2026", status: "" },
+    waha: { base: "http://localhost:3000", session: "default", apiKey: "", delay: 3, status: "" }
+  };
+}
+function defaultMessage(){
+  return {
+    headerType: "image", headerContent: "", mediaUrl: "https://images.unsplash.com/photo-1607083206968-13611e3d76db?w=800&q=80&auto=format&fit=crop",
+    body: "Hello {{name}}! 🎉 *Festival Sale is LIVE* — get *25% OFF* with code {{coupon}}.\n\nHurry, this offer ends soon. Happy shopping!",
+    footer: "Vaallink · Reply STOP to opt out",
+    buttons: [
+      { type: "url", label: "Shop Now", value: "https://example.com/shop" },
+      { type: "quick_reply", label: "View Offers", value: "" }
+    ]
+  };
+}
+function defaultDraft(){
+  return {
+    step: 1, campaignName: "Festival Sale 20% Off", provider: "WAHA",
+    watiTemplate: "", wahaSession: "default", delay: 3,
+    message: defaultMessage(),
+    chat: [{ from: "ai", text: "Hi there! 👋 I'm your campaign assistant. Describe the message you want to send — an offer, a reminder, an invitation — and I'll draft a WhatsApp-ready template with variables, buttons and media. You can refine it right here, or tweak it manually with Quick Edit below." }],
+    contacts: [], columns: [], selected: [], previewId: null, mapping: {}
+  };
+}
+function mulberry(seed){ return function(){ seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+function seedState(){
+  const rnd = mulberry(42);
+  const now = Date.now(), day = 86400000;
+  const campaigns = [
+    { id:"camp1", name:"Festival Sale 20% Off", gateway:"WAHA", ts: now-1*day-2*3600000, recipients:48, delivered:13, read:31, failed:4, status:"Completed", message: defaultMessage() },
+    { id:"camp2", name:"Abandoned Cart Reminder", gateway:"WATI", ts: now-2*day-5*3600000, recipients:36, delivered:12, read:22, failed:2, status:"Completed", message: defaultMessage() },
+    { id:"camp3", name:"Appointment Confirmation", gateway:"WAHA", ts: now-4*day-1*3600000, recipients:24, delivered:5, read:18, failed:1, status:"Completed", message: defaultMessage() },
+    { id:"camp4", name:"New Collection Launch", gateway:"WATI", ts: now-6*day-3*3600000, recipients:60, delivered:18, read:37, failed:5, status:"Completed", message: defaultMessage() },
+    { id:"camp5", name:"Payment Due Reminder", gateway:"WAHA", ts: now-9*day-4*3600000, recipients:18, delivered:7, read:9, failed:2, status:"Completed", message: defaultMessage() }
+  ];
+  const names = ["Arjun Mehta","Priya Sharma","Rahul Verma","Sneha Patel","Karthik Nair","Ananya Das","Vikram Singh","Meera Iyer","Rohan Gupta","Divya Rao","Amit Kumar","Kavya Reddy","Nikhil Joshi","Pooja Desai","Sanjay Kulkarni","Ritu Malhotra","Aditya Bose","Shreya Nair","Varun Kapoor","Neha Agarwal"];
+  const notes = { Read:"Read · device acknowledgement received", Delivered:"Delivered · seen by handset", Sent:"Accepted by gateway · awaiting delivery", Failed:"Failed · invalid number / handset unreachable" };
+  const logs = [];
+  for (let d = 13; d >= 0; d--){
+    const count = 7 + Math.floor(rnd()*7);
+    for (let i = 0; i < count; i++){
+      const camp = campaigns[Math.floor(rnd() * Math.min(campaigns.length, 5))];
+      const r = rnd(); const status = r < 0.08 ? "Failed" : r < 0.38 ? "Sent" : r < 0.60 ? "Delivered" : "Read";
+      const name = names[Math.floor(rnd()*names.length)];
+      const ts = now - d*day - Math.floor(rnd()*10+7)*3600000 - Math.floor(rnd()*50)*60000;
+      const body = camp.message.body.replace(/\{\{name\}\}/g, name.split(" ")[0]).replace(/\{\{coupon\}\}/g, "FEST25");
+      logs.push({ id: uid()+i+d, ts, name, phone: "+91" + (7000000000 + Math.floor(rnd()*2999999999)),
+        campaignId: camp.id, campaignName: camp.name, gateway: camp.gateway, status, note: notes[status],
+        message: Object.assign({}, camp.message, { body }) });
+    }
+  }
+  logs.sort((a,b) => b.ts - a.ts);
+  return { settings: defaultSettings(), campaigns, logs, draft: defaultDraft() };
+}
+function loadState(){
+  try { const raw = localStorage.getItem(LS_KEY); if (raw){ const p = JSON.parse(raw); if (p && p.settings && p.draft) return p; } } catch(e){}
+  return seedState();
+}
+function saveState(){ try { localStorage.setItem(LS_KEY, JSON.stringify(S)); } catch(e){}
+  const _ss = document.getElementById("saveStateTxt");
+  if (_ss) _ss.textContent = "✓ Saved " + new Date().toLocaleTimeString(undefined,{hour:"numeric",minute:"2-digit"});
+}
+S = loadState(); saveState();
+
+/* ================= navigation ================= */
+let currentView = "dashboard";
+const VIEW_META = {
+  dashboard: ["Dashboard","Messaging performance at a glance"],
+  campaign: ["Campaign Studio","Build with AI, preview on a real phone, then send"],
+  report: ["Report","Delivery logs for every message sent"],
+  settings: ["Settings","Gateways, business profile and execution mode"]
+};
+function switchView(v){
+  currentView = v;
+  ["dashboard","campaign","report","settings"].forEach(x => $("view-"+x).classList.toggle("hidden", x !== v));
+  document.querySelectorAll(".nav-btn").forEach(b => b.classList.toggle("active", b.dataset.view === v));
+  $("viewTitle").textContent = VIEW_META[v][0]; $("viewSub").textContent = VIEW_META[v][1];
+  if (v === "dashboard") renderDashboard();
+  if (v === "report") renderReport();
+  if (v === "settings") loadSettingsUI();
+  window.scrollTo({ top: 0 });
+}
+document.querySelectorAll(".nav-btn").forEach(b => b.addEventListener("click", () => switchView(b.dataset.view)));
+
+/* ================= header / status ================= */
+function gwDotClass(kind){
+  const st = S.settings;
+  if (st.mode === "demo") return "warn";
+  const s = kind === "WATI" ? st.wati.status : st.waha.status;
+  return s === "ok" ? "on" : s === "error" ? "err" : "warn";
+}
+function statusBadge(kind){
+  const st = S.settings;
+  if (st.mode === "demo") return '<span class="badge b-sent">Demo</span>';
+  const s = kind === "WATI" ? st.wati.status : st.waha.status;
+  return s === "ok" ? '<span class="badge b-completed">Working</span>' : s === "error" ? '<span class="badge b-failed">Error</span>' : '<span class="badge b-running">Not tested</span>';
+}
+function renderHeader(){
+  const st = S.settings;
+  const pill = $("modePill");
+  pill.textContent = st.mode === "demo" ? "Demo Mode" : "Live Mode";
+  pill.className = "mode-pill " + st.mode;
+  ["sideWatiDot","headWatiDot"].forEach(id => $(id).className = "dot " + gwDotClass("WATI"));
+  ["sideWahaDot","headWahaDot"].forEach(id => $(id).className = "dot " + gwDotClass("WAHA"));
+  $("sideModeTxt").textContent = st.mode === "demo" ? "Demo" : "Live";
+  $("headBizName").textContent = st.bizName || "Business";
+  const ini = esc(initials(st.bizName));
+  const av = st.avatarUrl ? '<img src="' + esc(st.avatarUrl) + '" alt="">' : ini;
+  $("headAvatar").innerHTML = av;
+  $("pAvatar").innerHTML = av; $("prevAvatar").innerHTML = av;
+  $("pBizName").textContent = st.bizName || "Business";
+  $("prevBizName").textContent = st.bizName || "Business";
+}
+
+/* ================= dashboard ================= */
+function lastNDays(n){ const out = []; const base = new Date(); base.setHours(0,0,0,0); for (let i=n-1;i>=0;i--){ const d = new Date(base.getTime() - i*86400000); out.push(d); } return out; }
+function dayLogs(dayDate){ const s = dayDate.getTime(), e = s + 86400000; return S.logs.filter(l => l.ts >= s && l.ts < e); }
+function trendPct(cur, prev){ if (!prev) return prev === 0 && cur === 0 ? "— vs prev. period" : "new vs prev. period"; const p = Math.round((cur-prev)/prev*100); return (p >= 0 ? "▲ " : "▼ ") + Math.abs(p) + "% vs prev. 7 days"; }
+
+let trendDays = 7;
+function renderTrend(){
+  const _tt = document.getElementById("trendTitle"); if (_tt) _tt.textContent = trendDays + "-Day Messaging Trend";
+  const days = lastNDays(trendDays);
+  const series = days.map(d => { const ls = dayLogs(d); return {
+    label: d.toLocaleDateString(undefined,{weekday:"short"}),
+    sent: ls.length,
+    delivered: ls.filter(l => l.status === "Delivered" || l.status === "Read").length,
+    read: ls.filter(l => l.status === "Read").length }; });
+  const W = 660, H = 230, padL = 34, padB = 26, padT = 12, padR = 10;
+  const max = Math.max(4, ...series.map(s => s.sent));
+  const X = i => padL + i * (W - padL - padR) / (series.length - 1);
+  const Y = v => H - padB - (v / max) * (H - padB - padT);
+  const line = key => series.map((s,i) => (i === 0 ? "M" : "L") + X(i).toFixed(1) + " " + Y(s[key]).toFixed(1)).join(" ");
+  const area = line("sent") + " L" + X(series.length-1).toFixed(1) + " " + (H-padB) + " L" + X(0).toFixed(1) + " " + (H-padB) + " Z";
+  let grid = "";
+  for (let g = 0; g <= 4; g++){ const v = Math.round(max * g / 4), y = Y(v); grid += '<line x1="'+padL+'" y1="'+y+'" x2="'+(W-padR)+'" y2="'+y+'" stroke="rgba(255,255,255,.08)"/><text x="'+(padL-7)+'" y="'+(y+4)+'" font-size="10" fill="#98989f" text-anchor="end">'+v+'</text>'; }
+  let labels = "";
+  series.forEach((s,i) => { labels += '<text x="'+X(i)+'" y="'+(H-7)+'" font-size="11" fill="#98989f" text-anchor="middle" font-weight="700">'+s.label+'</text>'; });
+  const dots = [["read","#5eb1ff"],["delivered","#2bd98a"],["sent","#ff7a18"]].map(([k,c]) =>
+    series.map((s,i) => '<circle cx="'+X(i)+'" cy="'+Y(s[k])+'" r="3.2" fill="'+c+'"><title>'+s.label+': '+s[k]+'</title></circle>').join("")).join("");
+  $("trendChart").innerHTML = '<svg viewBox="0 0 '+W+' '+H+'" width="100%" role="img" aria-label="7 day messaging trend">' +
+    grid + '<path d="'+area+'" fill="rgba(255,122,24,.18)"/>' +
+    '<path d="'+line("sent")+'" fill="none" stroke="#ff7a18" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="'+line("delivered")+'" fill="none" stroke="#2bd98a" stroke-width="2.5" stroke-linejoin="round"/>' +
+    '<path d="'+line("read")+'" fill="none" stroke="#5eb1ff" stroke-width="2.5" stroke-linejoin="round"/>' + dots + labels + '</svg>';
+  return series;
+}
+function renderDonut(){
+  const c = { Read:0, Delivered:0, Sent:0, Failed:0 };
+  S.logs.forEach(l => { if (c[l.status] != null) c[l.status]++; });
+  const total = Math.max(1, Object.values(c).reduce((a,b)=>a+b,0));
+  const segs = [ ["Read","#5eb1ff"],["Delivered","#2bd98a"],["Sent","#ff7a18"],["Failed","#ff453a"] ];
+  const R = 52, CIRC = 2 * Math.PI * R; let off = 0; let circles = "";
+  segs.forEach(([k,col]) => { const frac = c[k] / total; const len = Math.max(0, frac * CIRC - 2);
+    circles += '<circle cx="70" cy="70" r="'+R+'" fill="none" stroke="'+col+'" stroke-width="17" stroke-dasharray="'+len.toFixed(1)+' '+CIRC.toFixed(1)+'" stroke-dashoffset="'+(-off).toFixed(1)+'" transform="rotate(-90 70 70)"/>';
+    off += frac * CIRC; });
+  $("donutChart").innerHTML = '<svg viewBox="0 0 140 140" width="138" height="138">' + circles +
+    '<text x="70" y="68" text-anchor="middle" font-size="19" font-weight="800" fill="#f5f5f7">' + total + '</text>' +
+    '<text x="70" y="85" text-anchor="middle" font-size="10" fill="#98989f">messages</text></svg>';
+  $("donutLegend").innerHTML = segs.map(([k,col]) => {
+    const v = c[k], pct = Math.round(v/total*100);
+    return '<div><i style="width:10px;height:10px;border-radius:3px;display:inline-block;background:'+col+';margin-right:7px"></i>' + k + '<b>' + v + ' · ' + pct + '%</b></div>';
+  }).join("");
+  return c;
+}
+function renderSpark(id, vals, color){
+  const el = document.getElementById(id); if (!el || !vals.length) return;
+  const max = Math.max.apply(null, vals.concat([1])), W = 220, H = 36;
+  const pts = vals.map((v,i) => [i/(vals.length-1)*W, H-3-(v/max)*(H-9)]);
+  const line = pts.map((p,i) => (i ? "L" : "M") + p[0].toFixed(1) + " " + p[1].toFixed(1)).join(" ");
+  el.innerHTML = '<svg viewBox="0 0 ' + W + ' ' + H + '" preserveAspectRatio="none"><path d="' + line + ' L' + W + ' ' + H + ' L0 ' + H + ' Z" fill="' + color + '26"/><path d="' + line + '" fill="none" stroke="' + color + '" stroke-width="2" stroke-linejoin="round"/></svg>';
+}
+function renderDashboard(){
+  const st = S.settings;
+  const total = S.logs.length;
+  const delivered = S.logs.filter(l => l.status === "Delivered" || l.status === "Read").length;
+  const read = S.logs.filter(l => l.status === "Read").length;
+  const days7 = lastNDays(7), prev7 = lastNDays(14).slice(0,7);
+  const cur = days7.reduce((a,d)=>a+dayLogs(d).length,0), prev = prev7.reduce((a,d)=>a+dayLogs(d).length,0);
+  const p = prev ? Math.round((cur-prev)/prev*100) : 0;
+  $("kpiSent").textContent = total.toLocaleString();
+  $("kpiSentTrend").innerHTML = '<span class="' + (p >= 0 ? "up" : "down") + '">' + (prev ? (p>=0?"▲ ":"▼ ") + Math.abs(p) + "%" : "—") + '</span> <span class="mut2">vs previous 7 days</span>';
+  const dRate = total ? Math.round(delivered/total*100) : 0, rRate = total ? Math.round(read/total*100) : 0;
+  $("kpiDeliv").textContent = dRate + "%";
+  $("kpiDelivTrend").innerHTML = '<span class="mut2">' + delivered.toLocaleString() + ' delivered of ' + total.toLocaleString() + '</span>';
+  $("kpiRead").textContent = rRate + "%";
+  $("kpiReadTrend").innerHTML = '<span class="mut2">' + read.toLocaleString() + ' read by customers</span>';
+  const active = S.campaigns.filter(c => c.status === "Running").length;
+  const done = S.campaigns.filter(c => c.status === "Completed").length;
+  $("kpiCamp").textContent = S.campaigns.length;
+  $("kpiCampTrend").innerHTML = '<span class="mut2">' + active + ' running · ' + done + ' completed</span>';
+  const _d14 = lastNDays(14);
+  renderSpark("sparkSent", _d14.map(d => dayLogs(d).length), "#ff7a18");
+  renderSpark("sparkDeliv", _d14.map(d => { const ls = dayLogs(d); return ls.length ? Math.round(ls.filter(l => l.status === "Delivered" || l.status === "Read").length / ls.length * 100) : 0; }), "#2bd98a");
+  renderSpark("sparkRead", _d14.map(d => { const ls = dayLogs(d); return ls.length ? Math.round(ls.filter(l => l.status === "Read").length / ls.length * 100) : 0; }), "#5eb1ff");
+  renderSpark("sparkCamp", _d14.map(d => { const s0 = new Date(d).getTime(); return S.campaigns.filter(c => c.ts >= s0 && c.ts < s0 + 86400000).length; }), "#ffa03a");
+  renderTrend(); renderDonut();
+  /* gateway cards */
+  const watiCount = S.logs.filter(l => l.gateway === "WATI").length;
+  const wahaCount = S.logs.filter(l => l.gateway === "WAHA").length;
+  $("dashWatiStatus").innerHTML = statusBadge("WATI");
+  $("dashWahaStatus").innerHTML = statusBadge("WAHA");
+  $("dashWatiConn").textContent = st.mode === "demo" ? "Demo mode" : (st.wati.status === "ok" ? "Connected" : st.wati.status === "error" ? "Connection error" : "Not tested");
+  let host = "—"; try { host = new URL(st.wati.endpoint).host || st.wati.endpoint; } catch(e){ host = st.wati.endpoint || "—"; }
+  $("dashWatiHost").textContent = host;
+  $("dashWatiTpl").textContent = st.wati.template || "—";
+  $("dashWatiCount").textContent = watiCount.toLocaleString();
+  $("dashWahaSession").textContent = st.waha.session || "default";
+  $("dashWahaConn").textContent = st.mode === "demo" ? "Demo mode" : (st.waha.status === "ok" ? "WORKING" : st.waha.status === "error" ? "DISCONNECTED" : "Not tested");
+  $("dashWahaBase").textContent = st.waha.base || "—";
+  $("dashWahaCount").textContent = wahaCount.toLocaleString();
+  const _nc = document.getElementById("navCampCount"); if (_nc) _nc.textContent = S.campaigns.length;
+  const _nl = document.getElementById("navLogCount"); if (_nl) _nl.textContent = total.toLocaleString();
+  const _quota = 1000, _pct = Math.min(100, Math.round(total / _quota * 100));
+  const _pu = document.getElementById("planUsed"); if (_pu) _pu.textContent = total.toLocaleString() + " / " + _quota.toLocaleString();
+  const _pb = document.getElementById("planBar"); if (_pb) _pb.style.width = _pct + "%";
+  const _pp = document.getElementById("planPct"); if (_pp) _pp.textContent = _pct + "% used";
+  const _tot = Math.max(1, total);
+  const _ws = document.getElementById("dashWatiShare"); if (_ws) _ws.style.width = Math.round(watiCount / _tot * 100) + "%";
+  const _as = document.getElementById("dashWahaShare"); if (_as) _as.style.width = Math.round(wahaCount / _tot * 100) + "%";
+  const _wh = document.getElementById("dashWatiHealth"); if (_wh) _wh.textContent = st.mode === "demo" ? "Simulated endpoint" : (st.wati.status === "ok" ? "Connection healthy" : st.wati.status === "error" ? "Connection error — check Settings" : "Not tested yet");
+  const _ah = document.getElementById("dashWahaHealth"); if (_ah) _ah.textContent = st.mode === "demo" ? "Simulated session" : (st.waha.status === "ok" ? "Session WORKING" : st.waha.status === "error" ? "Session DISCONNECTED" : "Not tested yet");
+  /* recent campaigns */
+  const _rq = (($("recentSearch") ? $("recentSearch").value : "") || "").toLowerCase();
+  const _rg = $("recentGwSel") ? $("recentGwSel").value : "";
+  const _clist = S.campaigns.filter(c => (!_rg || c.gateway === _rg) && (!_rq || c.name.toLowerCase().includes(_rq)));
+  const rows = _clist.slice().sort((a,b)=>b.ts-a.ts).slice(0,6).map(c => {
+    const ok = (c.delivered||0) + (c.read||0);
+    const pct = c.recipients ? Math.min(100, Math.round(ok / c.recipients * 100)) : 0;
+    const stCls = c.status === "Completed" ? "b-completed" : c.status === "Running" ? "b-running" : "b-failed";
+    return '<tr><td><b>' + esc(c.name) + '</b></td>' +
+      '<td><span class="badge ' + (c.gateway === "WATI" ? "b-wati" : "b-waha") + '">' + esc(c.gateway) + '</span></td>' +
+      '<td>' + c.recipients + '</td>' +
+      '<td><div style="display:flex;align-items:center;gap:8px"><div class="progress" style="flex:1"><i style="width:'+pct+'%"></i></div><span class="mut2" style="font-size:12px">'+pct+'%</span></div></td>' +
+      '<td><span class="badge '+stCls+'">'+esc(c.status)+'</span></td>' +
+      '<td style="white-space:nowrap">' + fmtDT(c.ts) + '</td>' +
+      '<td><button class="btn sm" data-report="'+esc(c.id)+'">View Report</button></td></tr>';
+  }).join("");
+  $("recentCampBody").innerHTML = rows || '<tr><td colspan="7"><div class="empty">No campaigns match the current filters.</div></td></tr>';
+  document.querySelectorAll("[data-report]").forEach(b => b.addEventListener("click", () => {
+    switchView("report"); $("repCampSel").value = b.dataset.report; repPage = 1; renderReport();
+  }));
+}
+$("dashNewCampBtn").addEventListener("click", () => switchView("campaign"));
+
+/* ================= WhatsApp formatting / phone ================= */
+function extractVars(msg){
+  const text = [msg.headerContent||"", msg.body||"", msg.footer||"", ...(msg.buttons||[]).map(b => (b.label||"") + " " + (b.value||""))].join("\n");
+  const out = [], seen = new Set();
+  const re = /\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g; let m;
+  while ((m = re.exec(text))){ if (!seen.has(m[1])){ seen.add(m[1]); out.push(m[1]); } }
+  return out;
+}
+function formatWA(text, contact){
+  let t = esc(text || "");
+  t = t.replace(/\*([^*\n<]+)\*/g, "<b>$1</b>");
+  t = t.replace(/~([^~\n<]+)~/g, "<s>$1</s>");
+  t = t.replace(/_([^_\n<]+)_/g, "<i>$1</i>");
+  if (contact){
+    t = t.replace(/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g, (m, v) => '<span class="resolved">' + esc(resolvedValue(v, contact)) + '</span>');
+  } else {
+    t = t.replace(/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g, '<span class="var-pill">{{$1}}</span>');
+  }
+  return t.replace(/\n/g, "<br>");
+}
+function bubbleHTML(msg, contact, ts){
+  let h = '<div class="bubble">';
+  if (msg.headerType === "image" && msg.mediaUrl){
+    h += '<div class="med"><img src="' + esc(msg.mediaUrl) + '" alt="" onerror="this.parentNode.style.display=\'none\'"></div>';
+  } else if (msg.headerType === "document"){
+    h += '<div class="doc-pill"><span class="doc-ic">PDF</span><span>' + esc(msg.headerContent || "document.pdf") + '<br><span style="color:#667781;font-weight:400;font-size:11px">1 page · PDF</span></span></div>';
+  } else if (msg.headerType === "text" && msg.headerContent){
+    h += '<div class="tpl-head">' + formatWA(msg.headerContent, contact) + '</div>';
+  }
+  h += '<div class="body">' + formatWA(msg.body, contact) + '</div>';
+  if (msg.footer) h += '<div class="foot">' + formatWA(msg.footer, contact) + '</div>';
+  const tickCls = "ticks";
+  h += '<div class="meta"><span>' + fmtTime(ts || Date.now()) + '</span><span class="' + tickCls + '">✓✓</span></div>';
+  if (msg.buttons && msg.buttons.length){
+    h += '<div class="bubble-btns">' + msg.buttons.filter(b => b.label).map(b =>
+      '<button type="button">' + (b.type === "url" ? "↗ " : "↩ ") + esc(b.label) + '</button>').join("") + '</div>';
+  }
+  return h + '</div>';
+}
+function previewContactObj(){
+  const d = S.draft;
+  if (d.step === 2 && d.previewId){ return d.contacts.find(c => c._id === d.previewId) || null; }
+  return null;
+}
+function renderPhone(){
+  const d = S.draft, contact = previewContactObj();
+  $("phoneBadge").textContent = contact ? ("Previewing for: " + (contactDisplayName(contact))) : "Template Preview";
+  $("phoneHint").textContent = contact
+    ? "Personalized with this customer’s data via your variable mapping."
+    : "Live preview — variables are highlighted. In Step 2, click a customer to see their personalized version.";
+  $("pChat").innerHTML = '<div class="date-pill">Today</div><div class="enc-pill">🔒 Messages are end-to-end encrypted.</div>' + bubbleHTML(d.message, contact, Date.now());
+  const el = $("pChat"); el.scrollTop = 0;
+}
+
+/* ================= AI builder ================= */
+function renderChat(){
+  $("chatMsgs").innerHTML = S.draft.chat.map(m => {
+    if (m.from === "ai"){
+      return '<div class="msg ai"><div class="who">Campaign AI</div>' + esc(m.text) +
+        (m.json ? '<div class="json-note">' + esc(m.json) + '</div>' : "") + '</div>';
+    }
+    return '<div class="msg user"><div class="who">You</div>' + esc(m.text) + '</div>';
+  }).join("");
+  const box = $("chatMsgs"); box.scrollTop = box.scrollHeight;
+}
+function percentIn(text, dflt){ const m = String(text).match(/(\d{1,2})\s?%/); return m ? m[1] : dflt; }
+function codeIn(text, dflt){
+  const m = String(text).match(/code\s+([A-Za-z0-9]{3,12})/i) || String(text).match(/\b([A-Z]{3,}\d{1,3})\b/);
+  return m ? m[1].toUpperCase() : dflt;
+}
+function aiGenerate(prompt, cur){
+  const p = prompt.toLowerCase();
+  const pct = percentIn(prompt, "25");
+  const has = (...words) => words.some(w => p.includes(w));
+  if (has("shorten","shorter","too long","brief")){
+    let body = (cur.body || "").replace(/\s+/g, " ").trim();
+    const sentences = body.split(/(?<=[.!?])\s+/).filter(Boolean);
+    let shortBody = sentences.slice(0, 2).join(" ");
+    if (shortBody.length > 170) shortBody = shortBody.slice(0, 167).trim() + "…";
+    if (!/\{\{/.test(shortBody)) shortBody = "Hello {{name}}! " + shortBody;
+    return { msg: Object.assign({}, cur, { body: shortBody }),
+      reply: "Done — I trimmed the message to its essentials while keeping your variables and offer intact: “" + shortBody + "”\nWant it shorter still, or punchier?" };
+  }
+  if (has("emoji")){
+    const em = (cur.body || "").startsWith("Hello") ? "🎉 " : "✨ ";
+    return { msg: Object.assign({}, cur, { body: em + cur.body }),
+      reply: "Added a little sparkle ✨ at the start of the message. The preview on the phone has been updated — say “add more emojis” if you want them throughout." };
+  }
+  if (has("hindi","translate")){
+    const body = "Namaste {{name}}! 🙏\n" + cur.body;
+    return { msg: Object.assign({}, cur, { body }),
+      reply: "Here’s a Hinglish opening version:\n“" + body.replace(/\n/g," ") + "”\nTell me if you’d like the full message in Hindi (Devanagari) or another language." };
+  }
+  if (has("formal","professional","polite")){
+    const body = "Dear {{name}},\n\nWe are pleased to invite you to enjoy an exclusive benefit of *" + pct + "% off* on your next purchase. Please use code {{coupon}} at checkout.\n\nKind regards,\nTeam " + (S.settings.bizName || "Us");
+    return { msg: Object.assign({}, cur, { body, footer: cur.footer || (S.settings.bizName + " · Reply STOP to opt out") }),
+      reply: "Rewritten in a formal, professional tone:\n\n“" + body.replace(/\n/g," ") + "”\n\nThe structure and variables are preserved. Shall I add a call-to-action button?" };
+  }
+  if (has("cart","abandon","left behind","forgot")){
+    const code = codeIn(prompt, "CART" + pct);
+    const msg = { headerType: "image", headerContent: "", mediaUrl: cur.mediaUrl || defaultMessage().mediaUrl,
+      body: "Hi {{name}} 👋\n\nYou left something behind — your cart (Order {{order_id}}) is still waiting for you!\n\nCome back now and get *" + pct + "% OFF* with code *{{coupon}}*.\n\nYour items are selling fast!",
+      footer: "Vaallink · Reply STOP to opt out",
+      buttons: [{ type: "url", label: "Complete Purchase", value: "https://example.com/cart" }, { type: "quick_reply", label: "Not Now", value: "" }] };
+    return { msg, reply: "Here’s a friendly abandoned-cart reminder with urgency, the customer’s order_id, a " + pct + "% incentive and two clear buttons:\n\n“" + msg.body.replace(/\n/g," ") + "”\n\nIn Step 2 you’ll map {{order_id}} to your orders column and {{coupon}} to the discount code column." };
+  }
+  if (has("event","invitation","invite","webinar","workshop","launch","register")) {
+    const msg = { headerType: "text", headerContent: "🎉 You’re Invited!", mediaUrl: "",
+      body: "Hello {{name}}!\n\nYou’re invited to our *exclusive event* 🎊\n\nJoin us for an evening of offers, demos and surprises. Seats are limited — reserve yours today!\n\n📍 " + (S.settings.bizName || "Store") + " · {{city}}",
+      footer: "Add to calendar · We hope to see you there",
+      buttons: [{ type: "url", label: "RSVP Now", value: "https://example.com/rsvp" }, { type: "quick_reply", label: "Remind Me", value: "" }] };
+    return { msg, reply: "Event invitation drafted with a text header, {{name}} and {{city}} personalization, and RSVP buttons:\n\n“" + msg.body.replace(/\n/g," ") + "”\n\nTip: in Step 2, map {{city}} to your city column — or set a fallback like “your nearest store”." };
+  }
+  if (has("appointment","booking","confirm","reservation","slot")) {
+    const msg = { headerType: "none", headerContent: "", mediaUrl: "",
+      body: "Hi {{name}} ✅\n\nYour appointment is *confirmed*!\n\n📅 Date: {{date}}\nWe look forward to seeing you. Please arrive 10 minutes early.\n\nNeed to reschedule? Just reply to this message.",
+      footer: "Vaallink · Reply CANCEL to cancel",
+      buttons: [{ type: "quick_reply", label: "Confirm", value: "" }, { type: "quick_reply", label: "Reschedule", value: "" }] };
+    return { msg, reply: "Appointment confirmation ready — reassuring tone, a clear date placeholder ({{date}} — map it to your appointment-date column in Step 2, or use the fallback), and Confirm / Reschedule quick replies:\n\n“" + msg.body.replace(/\n/g," ") + "”" };
+  }
+  if (has("payment","invoice","due","bill","pending")) {
+    const msg = { headerType: "none", headerContent: "", mediaUrl: "",
+      body: "Hello {{name}},\n\nThis is a gentle reminder that payment for *Order {{order_id}}* is due.\n\nPlease complete payment at your earliest convenience to avoid any interruption. Use code {{coupon}} if you have a discount to apply.",
+      footer: "Vaallink · Questions? Just reply here",
+      buttons: [{ type: "url", label: "Pay Now", value: "https://example.com/pay" }] };
+    return { msg, reply: "Polite payment reminder drafted with {{name}}, {{order_id}} and {{coupon}} placeholders plus a Pay Now button:\n\n“" + msg.body.replace(/\n/g," ") + "”" };
+  }
+  if (has("feedback","review","rating","survey")) {
+    const msg = { headerType: "none", headerContent: "", mediaUrl: "",
+      body: "Hi {{name}}! 😊\n\nThanks for shopping with us (Order {{order_id}}). How was your experience?\n\nTap below to rate us — it takes 10 seconds and helps us serve you better.",
+      footer: "Vaallink · Thank you!",
+      buttons: [{ type: "quick_reply", label: "⭐⭐⭐⭐⭐ Great", value: "" }, { type: "quick_reply", label: "Could be better", value: "" }] };
+    return { msg, reply: "Feedback request drafted with star-rating quick replies:\n\n“" + msg.body.replace(/\n/g," ") + "”" };
+  }
+  if (has("festival","sale","offer","discount","promo","diwali","eid","christmas","black friday","returning")) {
+    const code = codeIn(prompt, "FEST" + pct);
+    const returning = p.includes("returning") || p.includes("loyal");
+    const msg = { headerType: "image", headerContent: "", mediaUrl: cur.mediaUrl || defaultMessage().mediaUrl,
+      body: "Hello {{name}}! 🎉\n\n*Festival Sale is LIVE* — enjoy *" + pct + "% OFF*" + (returning ? " as a thank-you for being a valued customer" : "") + " with code *{{coupon}}*.\n\n🛍️ Shop your favourites before they sell out. Offer valid for a limited time!",
+      footer: "Vaallink · Reply STOP to opt out",
+      buttons: [{ type: "url", label: "Shop Now", value: "https://example.com/shop" }, { type: "quick_reply", label: "View Offers", value: "" }] };
+    return { msg, reply: "Festive offer drafted — featuring " + pct + "% off with the {{coupon}} variable (suggested code " + code + " — put it in your coupon column in Step 2), personalization with {{name}}, and a Shop Now CTA. The phone preview is already updated on the right 👉" +
+      "\n\n“" + msg.body.replace(/\n/g," ") + "”\n\nWant a shorter version, a Hindi version, or different buttons? Just ask." };
+  }
+  const friendly = prompt.charAt(0).toUpperCase() + prompt.slice(1).replace(/[.!?]+$/,"");
+  const msg = { headerType: "none", headerContent: "", mediaUrl: "",
+    body: "Hello {{name}}! 👋\n\n" + friendly + ".\n\nTap below to learn more — we think you’ll love it!",
+    footer: (S.settings.bizName || "Vaallink") + " · Reply STOP to opt out",
+    buttons: [{ type: "url", label: "Learn More", value: "https://example.com" }, { type: "quick_reply", label: "Tell Me More", value: "" }] };
+  return { msg, reply: "I’ve turned your request into a clean WhatsApp message with {{name}} personalization and clear call-to-action buttons:\n\n“" + msg.body.replace(/\n/g," ") + "”\n\nRefine it by chatting (“make it shorter”, “add emojis”, “more formal”) or edit it manually in Quick Edit below." };
+}
+let aiBusy = false;
+async function submitChat(text){
+  const prompt = (text || "").trim();
+  if (!prompt || aiBusy) return;
+  aiBusy = true;
+  S.draft.chat.push({ from: "user", text: prompt });
+  renderChat(); saveState();
+  $("typingRow").classList.remove("hidden");
+  $("chatMsgs").scrollTop = $("chatMsgs").scrollHeight;
+  await sleep(750 + Math.random() * 500);
+  const res = aiGenerate(prompt, S.draft.message);
+  S.draft.message = res.msg;
+  const vars = extractVars(res.msg);
+  const jsonStr = JSON.stringify({ headerType: res.msg.headerType, body: res.msg.body.slice(0,60) + "…", variables: vars, buttons: res.msg.buttons.map(b => b.label) });
+  S.draft.chat.push({ from: "ai", text: res.reply, json: jsonStr });
+  autoMapVariables();
+  $("typingRow").classList.add("hidden");
+  aiBusy = false;
+  renderChat(); syncQuickEdit(); renderPhone(); renderMapping(); updateSendUI(); saveState();
+}
+$("chatSendBtn").addEventListener("click", () => { const v = $("chatInput").value; $("chatInput").value = ""; submitChat(v); });
+$("chatInput").addEventListener("keydown", e => { if (e.key === "Enter" && !e.shiftKey){ e.preventDefault(); $("chatSendBtn").click(); } });
+document.querySelectorAll(".chip").forEach(c => c.addEventListener("click", () => submitChat(c.textContent)));
+
+/* quick edit */
+function syncQuickEdit(){
+  const m = S.draft.message;
+  $("qHeaderType").value = m.headerType || "none";
+  $("qHeaderContent").value = m.headerContent || "";
+  $("qMediaUrl").value = m.mediaUrl || "";
+  $("qBody").value = m.body || "";
+  $("qFooter").value = m.footer || "";
+  $("qBodyCount").textContent = "(" + (m.body||"").length + " chars)";
+  updateQuickVis();
+  renderQButtons();
+}
+function updateQuickVis(){
+  const t = $("qHeaderType").value;
+  $("qMediaWrap").classList.toggle("hidden", t !== "image");
+  $("qHeaderTextWrap").classList.toggle("hidden", !(t === "text" || t === "document"));
+  if (t === "document") $("qHeaderTextWrap").querySelector("label").textContent = "Document file name";
+  else $("qHeaderTextWrap").querySelector("label").textContent = "Header text";
+}
+function renderQButtons(){
+  $("qButtons").innerHTML = S.draft.message.buttons.map((b,i) =>
+    '<div class="btn-row-editor">' +
+    '<select class="input qb-type" data-i="'+i+'"><option value="url"'+(b.type==="url"?" selected":"")+'>URL button</option><option value="quick_reply"'+(b.type==="quick_reply"?" selected":"")+'>Quick reply</option></select>' +
+    '<input class="input qb-label" data-i="'+i+'" value="'+esc(b.label)+'" placeholder="Button label">' +
+    '<input class="input qb-value" data-i="'+i+'" value="'+esc(b.value||"")+'" placeholder="'+(b.type==="url"?"https://…":"(reply value)")+'">' +
+    '<button class="btn sm qb-del" data-i="'+i+'" title="Remove">✕</button></div>').join("");
+  document.querySelectorAll(".qb-type").forEach(s => s.addEventListener("change", () => { S.draft.message.buttons[+s.dataset.i].type = s.value; renderQButtons(); renderPhone(); autoMapVariables(); renderMapping(); saveState(); }));
+  document.querySelectorAll(".qb-label").forEach(s => s.addEventListener("input", () => { S.draft.message.buttons[+s.dataset.i].label = s.value; renderPhone(); saveState(); }));
+  document.querySelectorAll(".qb-value").forEach(s => s.addEventListener("input", () => { S.draft.message.buttons[+s.dataset.i].value = s.value; renderPhone(); autoMapVariables(); renderMapping(); saveState(); }));
+  document.querySelectorAll(".qb-del").forEach(s => s.addEventListener("click", () => { S.draft.message.buttons.splice(+s.dataset.i, 1); renderQButtons(); renderPhone(); saveState(); }));
+}
+$("qAddBtn").addEventListener("click", () => { S.draft.message.buttons.push({ type: "quick_reply", label: "New Button", value: "" }); renderQButtons(); renderPhone(); saveState(); });
+$("quickToggle").addEventListener("click", () => {
+  const d = $("quickDrawer"); const open = d.classList.toggle("hidden");
+  $("quickChevron").textContent = open ? "▾" : "▴"; $("quickChevron").style.transform = open ? "" : "none";
+  if (!open) syncQuickEdit();
+});
+function bindQuick(id, prop, isBody){
+  $(id).addEventListener("input", () => {
+    S.draft.message[prop] = $(id).value;
+    if (isBody) $("qBodyCount").textContent = "(" + $(id).value.length + " chars)";
+    renderPhone(); autoMapVariables(); renderMapping(); saveState();
+  });
+}
+bindQuick("qHeaderContent","headerContent"); bindQuick("qMediaUrl","mediaUrl"); bindQuick("qBody","body",true); bindQuick("qFooter","footer");
+$("qHeaderType").addEventListener("change", () => { S.draft.message.headerType = $("qHeaderType").value; updateQuickVis(); renderPhone(); saveState(); });
+
+/* ================= steps ================= */
+function setStep(n, silent){
+  S.draft.step = n;
+  $("step1Panel").classList.toggle("hidden", n !== 1);
+  $("step2Panel").classList.toggle("hidden", n !== 2);
+  $("stepBtn1").className = "step" + (n===1 ? " active" : " done");
+  $("stepBtn2").className = "step" + (n===2 ? " active" : "");
+  $("stepLine").className = "step-line" + (n===2 ? " done" : "");
+  if (n === 2){ renderProvider(); renderAudience(); renderPhone(); }
+  else renderPhone();
+  saveState();
+  if (!silent) window.scrollTo({ top: 0, behavior: "smooth" });
+}
+$("stepBtn1").addEventListener("click", () => setStep(1));
+$("stepBtn2").addEventListener("click", () => setStep(2));
+$("toStep2Btn").addEventListener("click", () => setStep(2));
+$("backStep1Btn").addEventListener("click", () => setStep(1));
+$("newDraftBtn").addEventListener("click", () => {
+  const keepSettings = S.settings;
+  S.draft = defaultDraft(); saveState();
+  syncQuickEdit(); renderChat(); renderProvider(); renderAudience(); renderPhone(); setStep(1, true);
+  toast("New draft started — your previous campaigns and reports are untouched.");
+});
+
+/* ================= provider (step 2) ================= */
+function renderProvider(){
+  const d = S.draft;
+  $("campNameInput").value = d.campaignName || "";
+  $("provWati").classList.toggle("sel", d.provider === "WATI");
+  $("provWaha").classList.toggle("sel", d.provider === "WAHA");
+  $("watiFields").classList.toggle("hidden", d.provider !== "WATI");
+  $("wahaFields").classList.toggle("hidden", d.provider !== "WAHA");
+  $("campWatiTemplate").value = d.watiTemplate || S.settings.wati.template || "";
+  $("campWahaSession").value = d.wahaSession || S.settings.waha.session || "default";
+  $("campDelay").value = d.delay || S.settings.waha.delay || 3;
+  $("delayVal").textContent = ($("campDelay").value) + "s";
+}
+$("provWati").addEventListener("click", () => { S.draft.provider = "WATI"; renderProvider(); saveState(); updateSendUI(); });
+$("provWaha").addEventListener("click", () => { S.draft.provider = "WAHA"; renderProvider(); saveState(); updateSendUI(); });
+$("campNameInput").addEventListener("input", () => { S.draft.campaignName = $("campNameInput").value; saveState(); });
+$("campWatiTemplate").addEventListener("input", () => { S.draft.watiTemplate = $("campWatiTemplate").value; saveState(); });
+$("campWahaSession").addEventListener("input", () => { S.draft.wahaSession = $("campWahaSession").value; saveState(); });
+$("campDelay").addEventListener("input", () => { S.draft.delay = +$("campDelay").value; $("delayVal").textContent = S.draft.delay + "s"; saveState(); });
+
+/* ================= import ================= */
+document.querySelectorAll(".itab").forEach(t => t.addEventListener("click", () => {
+  document.querySelectorAll(".itab").forEach(x => x.classList.toggle("active", x === t));
+  ["upload","paste","manual","sample"].forEach(k => $("itab-"+k).classList.toggle("hidden", k !== t.dataset.itab));
+}));
+function parseDelimited(text){
+  const first = String(text).split(/\r?\n/).find(l => l.trim()) || "";
+  const delim = (first.split("\t").length > first.split(",").length) ? "\t" : ",";
+  const rows = []; let row = [], cell = "", q = false;
+  const src = String(text).replace(/\r\n/g, "\n").replace(/\r/g, "\n");
+  for (let i = 0; i < src.length; i++){
+    const ch = src[i];
+    if (q){
+      if (ch === '"'){ if (src[i+1] === '"'){ cell += '"'; i++; } else q = false; }
+      else cell += ch;
+    } else if (ch === '"'){ q = true; }
+    else if (ch === delim){ row.push(cell); cell = ""; }
+    else if (ch === "\n"){ row.push(cell); rows.push(row); row = []; cell = ""; }
+    else cell += ch;
+  }
+  if (cell.length || row.length){ row.push(cell); rows.push(row); }
+  return rows.filter(r => r.some(c => String(c).trim() !== ""));
+}
+function normKey(k, idx){
+  const base = String(k || "").trim().toLowerCase().replace(/[^a-z0-9]+/g, "_").replace(/^_+|_+$/g, "");
+  return base || ("column_" + (idx+1));
+}
+function rowsToContacts(rows){
+  if (!rows.length) return null;
+  const first = rows[0].map(c => String(c).trim());
+  const looksHeader = first.some(c => /[a-zA-Z]/.test(c)) && !first.some(c => /^\+?\d[\d\s\-]{6,}$/.test(c));
+  let columns, dataRows;
+  if (looksHeader){
+    const seen = {}; columns = first.map((h,i) => { let k = normKey(h,i); if (seen[k]) k = k + "_" + (++seen[k]); else seen[k] = 1; return k; });
+    dataRows = rows.slice(1);
+  } else {
+    const width = Math.max(...rows.map(r => r.length));
+    columns = Array.from({length: width}, (_,i) => i === 0 && width >= 2 ? "phone" : "column_" + (i+1));
+    if (width >= 2) columns[0] = "phone";
+    dataRows = rows;
+  }
+  const contacts = dataRows.map(r => {
+    const o = { _id: uid() };
+    columns.forEach((col,i) => { o[col] = String(r[i] == null ? "" : r[i]).trim(); });
+    return o;
+  }).filter(c => Object.values(c).some(v => v !== ""));
+  return { columns, contacts };
+}
+function setImported(parsed, sourceLabel, append){
+  if (!parsed || !parsed.contacts.length){ toast("No data rows found. Check the header row and try again.", "err"); return; }
+  const d = S.draft;
+  if (append){
+    const extraCols = parsed.columns.filter(c => !d.columns.includes(c));
+    d.columns = d.columns.concat(extraCols);
+    parsed.contacts.forEach(c => { extraCols.forEach(col => { if (c[col] == null) c[col] = ""; }); d.contacts.push(c); });
+  } else {
+    d.contacts = parsed.contacts; d.columns = parsed.columns;
+  }
+  d.selected = d.contacts.map(c => c._id);
+  d.previewId = d.contacts[0] ? d.contacts[0]._id : null;
+  autoMapVariables(true);
+  renderAudience(); renderManualFields(); renderPhone(); saveState();
+  toast("Imported " + parsed.contacts.length + " contacts (" + sourceLabel + "). Columns: " + d.columns.join(", ") + ".");
+}
+$("pasteImportBtn").addEventListener("click", () => {
+  const parsed = rowsToContacts(parseDelimited($("pasteData").value));
+  setImported(parsed, "pasted data", S.draft.contacts.length > 0 ? false : false);
+});
+$("browseBtn").addEventListener("click", () => $("fileInput").click());
+async function handleFile(file){
+  if (!file) return;
+  const text = await file.text();
+  setImported(rowsToContacts(parseDelimited(text)), "file " + file.name, false);
+}
+$("fileInput").addEventListener("change", e => { handleFile(e.target.files[0]); e.target.value = ""; });
+const dz = $("dropZone");
+["dragenter","dragover"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.add("over"); }));
+["dragleave","drop"].forEach(ev => dz.addEventListener(ev, e => { e.preventDefault(); dz.classList.remove("over"); }));
+dz.addEventListener("drop", e => handleFile(e.dataTransfer.files && e.dataTransfer.files[0]));
+const SAMPLE = [
+  { phone:"+919876543210", name:"Arjun Mehta", coupon:"FEST25", order_id:"ORD-8841", city:"Mumbai", discount:"25%" },
+  { phone:"+919845122370", name:"Priya Sharma", coupon:"FEST25", order_id:"ORD-8842", city:"Bengaluru", discount:"25%" },
+  { phone:"+919810045678", name:"Rahul Verma", coupon:"FEST25", order_id:"ORD-8843", city:"Delhi", discount:"25%" },
+  { phone:"+919499812345", name:"Sneha Patel", coupon:"DIWALI20", order_id:"ORD-8844", city:"Ahmedabad", discount:"20%" },
+  { phone:"+919847609876", name:"Karthik Nair", coupon:"FEST25", order_id:"ORD-8845", city:"Kochi", discount:"25%" },
+  { phone:"+919831234567", name:"Ananya Das", coupon:"WELCOME10", order_id:"ORD-8846", city:"Kolkata", discount:"10%" }
+];
+$("sampleBtn").addEventListener("click", () => {
+  const contacts = SAMPLE.map(c => Object.assign({ _id: uid() }, c));
+  setImported({ columns: ["phone","name","coupon","order_id","city","discount"], contacts }, "sample data", false);
+});
+function phoneColumn(){ return S.draft.columns.find(c => /phone|mobile|whatsapp|number/.test(c)) || "phone"; }
+function nameColumn(){ return S.draft.columns.find(c => /name|customer|client/.test(c)) || "name"; }
+function contactDisplayName(c){
+  if (!c) return "Customer";
+  return c[nameColumn()] || c.name || c.phone || "Customer";
+}
+function renderManualFields(){
+  const extra = S.draft.columns.filter(c => c !== "phone" && c !== nameColumn());
+  $("manExtraFields").innerHTML = extra.map(col =>
+    '<div class="field"><label>' + esc(col) + '</label><input class="input man-extra" data-col="'+esc(col)+'" placeholder="'+esc(col)+'"></div>').join("");
+  $("manHint").textContent = extra.length ? "Extra fields match your imported columns: " + extra.join(", ") + "." : "Import data first (or load samples) and custom fields will appear here.";
+}
+$("manAddBtn").addEventListener("click", () => {
+  const name = $("manName").value.trim(), phone = $("manPhone").value.trim();
+  if (!name || !phone){ toast("Please enter both a name and a phone number.", "warn"); return; }
+  const d = S.draft;
+  if (!d.columns.length){ d.columns = ["phone","name"]; }
+  const pc = phoneColumn(), nc = nameColumn();
+  if (!d.columns.includes(pc)) d.columns.unshift(pc);
+  if (!d.columns.includes(nc)) d.columns.push(nc);
+  const o = { _id: uid() };
+  d.columns.forEach(c => { o[c] = ""; });
+  o[pc] = phone; o[nc] = name;
+  document.querySelectorAll(".man-extra").forEach(inp => { o[inp.dataset.col] = inp.value.trim(); });
+  d.contacts.push(o); d.selected.push(o._id); d.previewId = o._id;
+  $("manName").value = ""; $("manPhone").value = "";
+  document.querySelectorAll(".man-extra").forEach(i => i.value = "");
+  autoMapVariables(true); renderAudience(); renderManualFields(); renderPhone(); saveState();
+  toast("Contact added: " + name + " (" + phone + ").");
+});
+
+/* ================= mapping ================= */
+const VAR_SYNONYMS = {
+  name: ["name","customer_name","full_name","first_name","customer","client"],
+  phone: ["phone","mobile","whatsapp","number","phone_number"],
+  coupon: ["coupon","discount_code","code","promo_code","offer_code"],
+  discount: ["discount","discount_percent","offer","off"],
+  order_id: ["order_id","order","order_number","order_no"],
+  city: ["city","location","town"],
+  event: ["event","event_name"],
+  product: ["product","item"],
+  amount: ["amount","total","price"],
+  date: ["date","appointment_date","event_date"]
+};
+const VAR_FALLBACKS = { name:"Valued Customer", coupon:"FEST25", discount:"25%", order_id:"your recent order", city:"your city", phone:"", event:"our special event", product:"our bestseller", amount:"\u20B91,499", date:"this Saturday" };
+function autoMapVariables(force){
+  const d = S.draft;
+  const vars = extractVars(d.message);
+  vars.forEach(v => {
+    const cur = d.mapping[v];
+    if (cur && !force && cur.column !== undefined) return;
+    const lv = v.toLowerCase();
+    let col = "";
+    const syns = VAR_SYNONYMS[lv] || [lv];
+    col = d.columns.find(c => syns.includes(c)) || d.columns.find(c => c.includes(lv) || lv.includes(c.replace(/_id$/,""))) || "";
+    d.mapping[v] = { column: col, fallback: (cur && cur.fallback) ? cur.fallback : (VAR_FALLBACKS[lv] || "") };
+  });
+  Object.keys(d.mapping).forEach(k => { if (!vars.includes(k)) delete d.mapping[k]; });
+}
+function resolvedValue(varName, contact){
+  if (!contact) return "";
+  const m = S.draft.mapping[varName] || {};
+  let v = "";
+  if (m.column && contact[m.column] != null) v = String(contact[m.column]).trim();
+  if (!v && m.fallback) v = String(m.fallback);
+  if (!v){
+    const lv = varName.toLowerCase();
+    const col = S.draft.columns.find(c => (VAR_SYNONYMS[lv]||[lv]).includes(c));
+    if (col && contact[col] != null) v = String(contact[col]).trim();
+  }
+  if (!v) v = varName.charAt(0).toUpperCase() + varName.slice(1).replace(/_/g," ");
+  return v;
+}
+function resolveText(text, contact){
+  return String(text || "").replace(/\{\{\s*([A-Za-z0-9_]+)\s*\}\}/g, (m,v) => resolvedValue(v, contact));
+}
+function updateMappingWarn(){
+  const vars = extractVars(S.draft.message).filter(v => {
+    const m = S.draft.mapping[v] || {};
+    return !(m.column && S.draft.columns.length) && !String(m.fallback||"").trim();
+  });
+  if (!vars.length){ $("mappingWarn").innerHTML = ""; return ""; }
+  const text = "⚠ Unmapped variables need a fallback (or imported column) before sending: " + vars.map(v => "{{" + v + "}}").join(", ");
+  $("mappingWarn").innerHTML = '<div class="warn-box" style="margin-top:10px">' + esc(text) + '</div>';
+  return text;
+}
+function renderMapping(){
+  const d = S.draft, vars = extractVars(d.message);
+  if (!d.contacts.length){ $("mappingBody").innerHTML = '<div class="empty">Import contacts to map your message variables.</div>'; $("mappingWarn").innerHTML = ""; return; }
+  if (!vars.length){ $("mappingBody").innerHTML = '<div class="empty">This message has no variables — it will be sent exactly as written.</div>'; $("mappingWarn").innerHTML = ""; return; }
+  autoMapVariables();
+  const opts = cur => '<option value="">— no column (fallback only) —</option>' + d.columns.map(c => '<option value="'+esc(c)+'"'+(c===cur?" selected":"")+'>'+esc(c)+'</option>').join("");
+  $("mappingBody").innerHTML = '<div class="map-head"><span>Variable</span><span>Data column</span><span>Fallback value</span></div>' + vars.map(v => {
+    const m = d.mapping[v] || { column: "", fallback: "" };
+    return '<div class="mapping-row"><span><span class="var-pill">{{' + esc(v) + '}}</span></span>' +
+      '<select class="input map-col" data-var="'+esc(v)+'">' + opts(m.column) + '</select>' +
+      '<input class="input map-fb" data-var="'+esc(v)+'" value="'+esc(m.fallback||"")+'" placeholder="Fallback e.g. Valued Customer"></div>';
+  }).join("") + '<div class="hint">Fallback is used when the mapped cell is blank. Header row above the selects: variable → your data column → fallback value.</div>';
+  document.querySelectorAll(".map-col").forEach(s => s.addEventListener("change", () => {
+    if (!d.mapping[s.dataset.var]) d.mapping[s.dataset.var] = { column: "", fallback: "" };
+    d.mapping[s.dataset.var].column = s.value; renderPhone(); updateMappingWarn(); saveState();
+  }));
+  document.querySelectorAll(".map-fb").forEach(s => s.addEventListener("input", () => {
+    if (!d.mapping[s.dataset.var]) d.mapping[s.dataset.var] = { column: "", fallback: "" };
+    d.mapping[s.dataset.var].fallback = s.value; renderPhone(); updateMappingWarn(); saveState();
+  }));
+  updateMappingWarn();
+}
+
+/* ================= audience table ================= */
+function selectedContacts(){ const d = S.draft; return d.contacts.filter(c => d.selected.includes(c._id)); }
+function renderAudience(){
+  const d = S.draft;
+  const pc = phoneColumn();
+  $("importSummary").innerHTML = d.contacts.length
+    ? '<div class="ok-box">✓ ' + d.contacts.length + ' contact' + (d.contacts.length===1?"":"s") + ' loaded · Columns: ' + esc(d.columns.join(", ")) + ' · ' + selectedContacts().length + ' selected</div>'
+    : "";
+  const n = selectedContacts().length;
+  $("custSummary").textContent = d.contacts.length
+    ? d.contacts.length + " imported · " + n + " selected · click a row to preview"
+    : "No contacts imported yet.";
+  if (!d.contacts.length){
+    $("custTableWrap").innerHTML = '<div class="empty">Your imported customers will appear here.<br>Click a row to preview that customer’s personalized message in the phone.</div>';
+    renderMapping(); updateSendUI(); return;
+  }
+  const shownCols = d.columns;
+  let h = '<table><thead><tr><th style="width:38px"><input type="checkbox" id="chkAll"></th><th>Customer</th><th>Phone</th>';
+  shownCols.filter(c => c !== pc && c !== nameColumn()).forEach(c => { h += "<th>" + esc(c) + "</th>"; });
+  h += '</tr></thead><tbody>';
+  const _sq = ((document.getElementById("custSearch") || {}).value || "").toLowerCase();
+  const _vis = d.contacts.filter(c => !_sq || contactDisplayName(c).toLowerCase().includes(_sq) || String(c[pc] || c.phone || "").includes(_sq));
+  h += _vis.map(c => {
+    const sel = d.selected.includes(c._id), pv = d.previewId === c._id;
+    const phone = c[pc] || c.phone || "";
+    const ok = isE164(phone);
+    let row = '<tr data-cid="'+c._id+'" class="'+(pv?"row-sel":"")+'">' +
+      '<td><input type="checkbox" class="rowchk" data-cid="'+c._id+'"'+(sel?" checked":"")+'></td>' +
+      '<td><b>' + esc(contactDisplayName(c)) + '</b></td>' +
+      '<td>' + esc(phone) + ' <span class="'+(ok?"valid":"invalid")+'" title="'+(ok?"Valid E.164 format":"Check format — expected +country code, e.g. +919876543210")+'">' + (ok ? "✓ valid" : "⚠ check") + '</span></td>';
+    shownCols.filter(x => x !== pc && x !== nameColumn()).forEach(col => { row += "<td>" + esc(c[col] || "—") + "</td>"; });
+    return row + "</tr>";
+  }).join("");
+  h += "</tbody></table>";
+  $("custTableWrap").innerHTML = h;
+  const chkAll = $("chkAll");
+  chkAll.checked = d.contacts.length && d.selected.length === d.contacts.length;
+  chkAll.addEventListener("change", () => { d.selected = chkAll.checked ? d.contacts.map(c=>c._id) : []; renderAudience(); saveState(); });
+  document.querySelectorAll(".rowchk").forEach(chk => chk.addEventListener("change", () => {
+    const id = chk.dataset.cid;
+    d.selected = chk.checked ? Array.from(new Set(d.selected.concat(id))) : d.selected.filter(x => x !== id);
+    if (chk.checked) d.previewId = id;
+    renderAudience(); renderPhone(); saveState();
+  }));
+  document.querySelectorAll("#custTableWrap tr[data-cid]").forEach(tr => tr.addEventListener("click", e => {
+    if (e.target.classList.contains("rowchk")) return;
+    d.previewId = tr.dataset.cid;
+    if (!d.selected.includes(d.previewId)) d.selected.push(d.previewId);
+    renderAudience(); renderPhone(); saveState();
+  }));
+  renderMapping(); updateSendUI();
+}
+$("selAllBtn").addEventListener("click", () => { S.draft.selected = S.draft.contacts.map(c=>c._id); renderAudience(); saveState(); });
+$("selNoneBtn").addEventListener("click", () => { S.draft.selected = []; renderAudience(); saveState(); });
+
+function updateSendUI(){
+  const d = S.draft, n = selectedContacts().length;
+  const btn = $("sendCampBtn");
+  btn.textContent = "Send Campaign to " + n + " Selected Contact" + (n===1?"":"s") + (d.provider === "WATI" ? " via WATI" : " via WAHA");
+  btn.disabled = n === 0;
+  const unmapped = extractVars(d.message).filter(v => { const m = d.mapping[v]||{}; return !m.column && !String(m.fallback||"").trim(); });
+  let warn = "";
+  if (d.contacts.length && unmapped.length) warn = "⚠ Variables without a column or fallback: " + unmapped.map(v=>"{{"+v+"}}").join(", ") + " — they’ll be sent as literal labels. Add fallbacks above to fix this.";
+  else if (d.contacts.length && !n) warn = "Select at least one contact to send.";
+  else if (!d.contacts.length) warn = "Import contacts (upload, paste, manual or sample data) to enable sending.";
+  $("sendWarn").innerHTML = warn && d.contacts.length ? '<div class="warn-box">' + esc(warn) + '</div>' : "";
+}
+
+/* ================= sending ================= */
+async function fetchTimeout(url, opts, ms){
+  const ctrl = new AbortController();
+  const t = setTimeout(() => ctrl.abort(), ms || 10000);
+  try { return await fetch(url, Object.assign({}, opts, { signal: ctrl.signal })); }
+  finally { clearTimeout(t); }
+}
+async function sendLive(contact, resolvedBody, campaign){
+  const st = S.settings, d = S.draft;
+  const pc = phoneColumn();
+  const phone = contact[pc] || contact.phone || "";
+  const digits = String(phone).replace(/\D/g, "");
+  const snapshot = snapshotFor(contact);
+  if (d.provider === "WATI"){
+    const endpoint = (st.wati.endpoint || "").replace(/\/+$/,"");
+    if (!endpoint) throw new Error("WATI endpoint not configured");
+    const headers = { "Content-Type": "application/json" };
+    if (st.wati.token) headers["Authorization"] = "Bearer " + st.wati.token;
+    const tpl = (d.provider === "WATI" && d.watiTemplate) || st.wati.template;
+    if (tpl){
+      const params = extractVars(d.message).map(v => ({ name: v, value: resolvedValue(v, contact) }));
+      const res = await fetchTimeout(endpoint + "/api/v1/sendTemplateMessage?whatsappNumber=" + encodeURIComponent(digits), {
+        method: "POST", headers, body: JSON.stringify({ template_name: tpl, broadcast_name: campaign.name, parameters: params })
+      });
+      if (!res.ok) throw new Error("WATI HTTP " + res.status);
+      return { ok: true, note: "Delivered · WATI template accepted" };
+    }
+    const res = await fetchTimeout(endpoint + "/api/v1/sendSessionMessage/" + encodeURIComponent(digits) + "?messageText=" + encodeURIComponent(resolvedBody), {
+      method: "POST", headers: { "Authorization": headers.Authorization || "" }
+    });
+    if (!res.ok) throw new Error("WATI HTTP " + res.status);
+    return { ok: true, note: "Delivered · WATI session message accepted" };
+  }
+  const base = (st.waha.base || "").replace(/\/+$/,"");
+  if (!base) throw new Error("WAHA base URL not configured");
+  const headers = { "Content-Type": "application/json" };
+  if (st.waha.apiKey) headers["X-Api-Key"] = st.waha.apiKey;
+  const chatId = digits + "@c.us";
+  const session = d.wahaSession || st.waha.session || "default";
+  if (snapshot.headerType === "image" && /^https?:\/\//.test(snapshot.mediaUrl || "")){
+    const res = await fetchTimeout(base + "/api/sendImage", { method: "POST", headers,
+      body: JSON.stringify({ session, chatId, file: { url: snapshot.mediaUrl }, caption: resolvedBody }) });
+    if (!res.ok) throw new Error("WAHA HTTP " + res.status);
+  } else {
+    const res = await fetchTimeout(base + "/api/sendText", { method: "POST", headers,
+      body: JSON.stringify({ session, chatId, text: resolvedBody }) });
+    if (!res.ok) throw new Error("WAHA HTTP " + res.status);
+  }
+  return { ok: true, note: "Delivered · WAHA accepted (session " + session + ")" };
+}
+function snapshotFor(contact){
+  const m = S.draft.message;
+  return {
+    headerType: m.headerType, headerContent: resolveText(m.headerContent, contact), mediaUrl: m.mediaUrl,
+    body: resolveText(m.body, contact), footer: resolveText(m.footer, contact),
+    buttons: (m.buttons||[]).map(b => ({ type: b.type, label: resolveText(b.label, contact), value: b.value }))
+  };
+}
+let dispatching = false;
+$("sendCampBtn").addEventListener("click", async () => {
+  if (dispatching) return;
+  const d = S.draft, targets = selectedContacts();
+  if (!targets.length){ toast("Select at least one contact first.", "warn"); return; }
+  const campaign = {
+    id: uid(), name: ($("campNameInput").value || d.campaignName || "Untitled Campaign").trim(),
+    gateway: d.provider, ts: Date.now(), recipients: targets.length,
+    delivered: 0, read: 0, failed: 0, status: "Running", message: JSON.parse(JSON.stringify(d.message))
+  };
+  S.campaigns.unshift(campaign); saveState();
+  dispatching = true;
+  $("dispatchModal").classList.remove("hidden");
+  $("dispatchClose").disabled = true; $("dispatchViewReport").classList.add("hidden");
+  $("dispatchTitle").textContent = "Sending “" + campaign.name + "” via " + campaign.gateway + "…";
+  $("dispatchSub").textContent = S.settings.mode === "demo"
+    ? "Demo mode — simulating gateway latency and delivery outcomes."
+    : "Live mode — sending to " + (campaign.gateway === "WATI" ? S.settings.wati.endpoint : S.settings.waha.base) + ".";
+  const listEl = $("dispatchList");
+  listEl.innerHTML = targets.map(c => {
+    const pc = phoneColumn();
+    return '<div class="dispatch-item" data-did="'+c._id+'"><span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>' + esc(contactDisplayName(c)) + '</b> <span style="color:var(--mut)">' + esc(c[pc]||c.phone||"") + '</span></span><span class="st"><span class="badge b-queue">Queued</span></span></div>';
+  }).join("");
+  let doneCount = 0, delivered = 0, read = 0, failed = 0;
+  const notes = { Delivered: "Delivered", Read: "Read" };
+  for (const contact of targets){
+    const pc = phoneColumn();
+    const row = listEl.querySelector('[data-did="' + contact._id + '"]');
+    const setStatus = (cls, txt) => { if (row) row.querySelector(".st").innerHTML = '<span class="badge ' + cls + '">' + txt + '</span>'; };
+    setStatus("b-running", "Sending…");
+    if (row) row.scrollIntoView({ block: "nearest" });
+    const snap = snapshotFor(contact);
+    let status, note;
+    if (S.settings.mode === "live"){
+      try {
+        const r = await sendLive(contact, snap.body, campaign);
+        status = "Delivered"; note = r.note;
+      } catch (e){
+        status = "Failed";
+        note = "Failed · " + (e && e.name === "AbortError" ? "request timed out" : (e && e.message ? e.message : "network/CORS error — is the gateway reachable from this browser?"));
+      }
+      const wait = campaign.gateway === "WAHA" ? Math.max(0, (d.delay || S.settings.waha.delay || 3)) * 1000 : 350;
+      if (wait) await sleep(Math.min(wait, 6000));
+    } else {
+      await sleep(420 + Math.random() * 380);
+      const r = Math.random();
+      if (!isE164(contact[pc] || contact.phone || "") && Math.random() < 0.6){ status = "Failed"; note = "Failed · phone is not valid E.164 format"; }
+      else if (r < 0.06){ status = "Failed"; note = "Failed · invalid number / handset unreachable"; }
+      else if (r < 0.42){ status = "Delivered"; note = notes.Delivered + " · seen by handset"; }
+      else { status = "Read"; note = notes.Read + " · read receipt received"; }
+    }
+    if (status === "Read"){ read++; delivered++; setStatus("b-read", "✓✓ Read"); }
+    else if (status === "Delivered"){ delivered++; setStatus("b-delivered", "✓✓ Delivered"); }
+    else { failed++; setStatus("b-failed", "✕ Failed"); }
+    doneCount++;
+    campaign.delivered = delivered - read; campaign.read = read; campaign.failed = failed;
+    S.logs.unshift({ id: uid(), ts: Date.now(), name: contactDisplayName(contact), phone: contact[pc] || contact.phone || "",
+      campaignId: campaign.id, campaignName: campaign.name, gateway: campaign.gateway, status, note, message: snap });
+    $("dispatchBar").style.width = Math.round(doneCount / targets.length * 100) + "%";
+    $("dispatchCount").textContent = doneCount + " of " + targets.length + " sent · " + read + " read · " + (delivered-read) + " delivered · " + failed + " failed";
+    saveState();
+  }
+  campaign.status = failed === targets.length ? "Failed" : "Completed";
+  saveState();
+  dispatching = false;
+  $("dispatchClose").disabled = false;
+  $("dispatchViewReport").classList.remove("hidden");
+  $("dispatchTitle").textContent = "Campaign " + (campaign.status === "Failed" ? "failed" : "complete") + " ✓";
+  $("dispatchSub").textContent = targets.length + " contacts via " + campaign.gateway + " (" + S.settings.mode + " mode) · " + read + " read · " + (delivered-read) + " delivered · " + failed + " failed. Results are now in Dashboard and Report.";
+  toast("Campaign sent to " + targets.length + " contacts — " + read + " read, " + (delivered-read) + " delivered, " + failed + " failed.");
+  renderDashboard(); renderReport();
+});
+$("dispatchClose").addEventListener("click", () => $("dispatchModal").classList.add("hidden"));
+$("dispatchViewReport").addEventListener("click", () => { $("dispatchModal").classList.add("hidden"); switchView("report"); });
+
+/* ================= report ================= */
+let repPage = 1;
+function filteredLogs(){
+  const q = ($("repSearch").value || "").toLowerCase();
+  const camp = $("repCampSel").value, gw = $("repGwSel").value, st = $("repStatusSel").value;
+  return S.logs.filter(l =>
+    (!camp || l.campaignId === camp) && (!gw || l.gateway === gw) && (!st || l.status === st) &&
+    (!q || l.name.toLowerCase().includes(q) || String(l.phone).includes(q) || (l.message && l.message.body || "").toLowerCase().includes(q) || l.campaignName.toLowerCase().includes(q)));
+}
+function renderReport(){
+  const sel = $("repCampSel");
+  const cur = sel.value;
+  sel.innerHTML = '<option value="">All campaigns</option>' + S.campaigns.map(c => '<option value="'+esc(c.id)+'">'+esc(c.name)+'</option>').join("");
+  sel.value = cur && S.campaigns.some(c => c.id === cur) ? cur : (cur || "");
+  if (cur && S.campaigns.some(c => c.id === cur)) sel.value = cur;
+  const logs = filteredLogs();
+  const delivered = logs.filter(l => l.status === "Delivered" || l.status === "Read").length;
+  const read = logs.filter(l => l.status === "Read").length;
+  const failed = logs.filter(l => l.status === "Failed").length;
+  $("rTotal").textContent = logs.length; $("rDeliv").textContent = delivered; $("rRead").textContent = read; $("rFail").textContent = failed;
+  const REP_PAGE = 25;
+  const repPages = Math.max(1, Math.ceil(logs.length / REP_PAGE));
+  if (repPage > repPages) repPage = repPages;
+  const shownLogs = logs.slice((repPage - 1) * REP_PAGE, repPage * REP_PAGE);
+  $("repCountTxt").textContent = "Showing " + shownLogs.length + " of " + logs.length + " filtered log entries · " + S.logs.length + " total. Export CSV downloads all filtered rows.";
+  const _pi = document.getElementById("repPageInfo"); if (_pi) _pi.textContent = "Page " + repPage + " of " + repPages;
+  const _ppv = document.getElementById("repPrev"); if (_ppv) _ppv.disabled = repPage <= 1;
+  const _pnx = document.getElementById("repNext"); if (_pnx) _pnx.disabled = repPage >= repPages;
+  $("repEmpty").classList.toggle("hidden", logs.length > 0);
+  $("repBody").innerHTML = shownLogs.map(l => {
+    const cls = l.status === "Read" ? "b-read" : l.status === "Delivered" ? "b-delivered" : l.status === "Failed" ? "b-failed" : "b-sent";
+    const tick = l.status === "Read" ? "✓✓ " : l.status === "Delivered" ? "✓✓ " : l.status === "Sent" ? "✓ " : "";
+    return '<tr><td style="white-space:nowrap">' + fmtDT(l.ts) + '</td>' +
+      '<td><b>' + esc(l.name) + '</b></td><td style="white-space:nowrap">' + esc(l.phone) + '</td>' +
+      '<td>' + esc(l.campaignName) + '</td>' +
+      '<td><span class="badge ' + (l.gateway === "WATI" ? "b-wati" : "b-waha") + '">' + esc(l.gateway) + '</span></td>' +
+      '<td><span class="badge ' + cls + '">' + tick + esc(l.status) + '</span></td>' +
+      '<td style="color:var(--mut);font-size:12px">' + esc(l.note || "") + '</td>' +
+      '<td><button class="btn sm" data-preview="'+esc(l.id)+'">Preview</button></td></tr>';
+  }).join("");
+  document.querySelectorAll("[data-preview]").forEach(b => b.addEventListener("click", () => openPreview(b.dataset.preview)));
+}
+["repSearch","repCampSel","repGwSel","repStatusSel"].forEach(id => $(id).addEventListener("input", () => { repPage = 1; renderReport(); }));
+$("repExportBtn").addEventListener("click", () => {
+  const logs = filteredLogs();
+  const q = v => '"' + String(v == null ? "" : v).replace(/"/g, '""') + '"';
+  const rows = [["Timestamp","Customer Name","Phone Number","Campaign Name","Gateway","Status","Response / Error","Message"]].concat(
+    logs.map(l => [new Date(l.ts).toISOString(), l.name, l.phone, l.campaignName, l.gateway, l.status, l.note || "", (l.message && l.message.body) || ""]));
+  const blob = new Blob([rows.map(r => r.map(q).join(",")).join("\n")], { type: "text/csv;charset=utf-8" });
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "whatsapp-report-" + new Date().toISOString().slice(0,10) + ".csv";
+  document.body.appendChild(a); a.click(); a.remove();
+  setTimeout(() => URL.revokeObjectURL(a.href), 1500);
+  toast("Exported " + logs.length + " log rows to CSV.");
+});
+function openPreview(logId){
+  const l = S.logs.find(x => x.id === logId);
+  if (!l) return;
+  $("previewTitle").textContent = "Message sent to " + l.name;
+  $("previewSub").textContent = l.campaignName + " · " + l.gateway + " · " + l.status + " · " + fmtDT(l.ts) + " · " + l.phone;
+  $("prevChat").innerHTML = '<div class="date-pill">Today</div>' + bubbleHTML(l.message || S.draft.message, null, l.ts).replace(/var-pill/g, "resolved");
+  $("previewModal").classList.remove("hidden");
+}
+$("previewClose").addEventListener("click", () => $("previewModal").classList.add("hidden"));
+$("previewModal").addEventListener("click", e => { if (e.target === $("previewModal")) $("previewModal").classList.add("hidden"); });
+$("dispatchModal").addEventListener("click", e => { if (e.target === $("dispatchModal") && !dispatching) $("dispatchModal").classList.add("hidden"); });
+
+/* ================= settings ================= */
+function loadSettingsUI(){
+  const st = S.settings;
+  $("modeDemoCard").classList.toggle("sel", st.mode === "demo");
+  $("modeLiveCard").classList.toggle("sel", st.mode === "live");
+  $("setBizName").value = st.bizName || "";
+  $("setAvatarUrl").value = st.avatarUrl || "";
+  $("setCountryCode").value = st.countryCode || "+91";
+  $("setWatiEndpoint").value = st.wati.endpoint || "";
+  $("setWatiToken").value = st.wati.token || "";
+  $("setWatiTemplate").value = st.wati.template || "";
+  $("setWahaBase").value = st.waha.base || "";
+  $("setWahaSession").value = st.waha.session || "default";
+  $("setWahaKey").value = st.waha.apiKey || "";
+  $("setWahaDelay").value = st.waha.delay != null ? st.waha.delay : 3;
+  $("setWatiStatus").innerHTML = statusBadge("WATI");
+  $("setWahaStatus").innerHTML = statusBadge("WAHA");
+  const _hm = document.getElementById("hmMode"); if (_hm) _hm.textContent = st.mode === "demo" ? "Demo (Simulation)" : "Live API";
+  const _hw = document.getElementById("hmWati"); if (_hw) _hw.textContent = st.mode === "demo" ? "Demo" : (st.wati.status === "ok" ? "Working" : st.wati.status === "error" ? "Error" : "Not tested");
+  const _ha = document.getElementById("hmWaha"); if (_ha) _ha.textContent = st.mode === "demo" ? "Demo" : (st.waha.status === "ok" ? "WORKING" : st.waha.status === "error" ? "DISCONNECTED" : "Not tested");
+}
+function collectSettings(){
+  const st = S.settings;
+  st.bizName = $("setBizName").value.trim() || "Business";
+  st.avatarUrl = $("setAvatarUrl").value.trim();
+  st.countryCode = $("setCountryCode").value.trim() || "+91";
+  st.wati.endpoint = $("setWatiEndpoint").value.trim();
+  st.wati.token = $("setWatiToken").value.trim();
+  st.wati.template = $("setWatiTemplate").value.trim();
+  st.waha.base = $("setWahaBase").value.trim();
+  st.waha.session = $("setWahaSession").value.trim() || "default";
+  st.waha.apiKey = $("setWahaKey").value.trim();
+  const d = parseInt($("setWahaDelay").value, 10);
+  st.waha.delay = isNaN(d) ? 3 : Math.max(0, Math.min(30, d));
+}
+$("modeDemoCard").addEventListener("click", () => { S.settings.mode = "demo"; saveState(); loadSettingsUI(); renderHeader(); renderDashboard(); toast("Simulation / Demo mode active — no live sends will be made."); });
+$("modeLiveCard").addEventListener("click", () => { S.settings.mode = "live"; saveState(); loadSettingsUI(); renderHeader(); renderDashboard(); toast("Live API mode active — campaigns will call your configured WATI / WAHA servers.", "warn"); });
+$("saveSettingsBtn").addEventListener("click", () => {
+  collectSettings(); saveState(); renderHeader(); renderPhone(); renderDashboard(); loadSettingsUI();
+  toast("Settings saved. Business profile updated in the phone preview.");
+});
+$("setBizName").addEventListener("input", () => { S.settings.bizName = $("setBizName").value; renderHeader(); renderPhone(); saveState(); });
+$("setAvatarUrl").addEventListener("input", () => { S.settings.avatarUrl = $("setAvatarUrl").value.trim(); renderHeader(); saveState(); });
+document.querySelectorAll(".pwd-eye").forEach(b => b.addEventListener("click", () => {
+  const inp = $(b.dataset.eye);
+  const show = inp.type === "password";
+  inp.type = show ? "text" : "password";
+  b.textContent = show ? "Hide" : "Show";
+}));
+function showTest(el, kind, text){ el.className = "test-result " + kind; el.textContent = text; }
+async function testWati(){
+  collectSettings(); saveState(); renderHeader();
+  const el = $("watiTestResult"); const st = S.settings;
+  showTest(el, "busy", "Testing WATI connection…");
+  if (st.mode === "demo"){ await sleep(800); st.wati.status = "ok"; saveState(); renderHeader(); loadSettingsUI(); showTest(el, "ok", "✓ Demo mode: WATI endpoint format looks valid (" + (st.wati.endpoint || "not set") + "). Switch to Live mode and test again to call the real server."); toast("WATI test passed (demo)."); return; }
+  if (!st.wati.endpoint){ st.wati.status = "error"; saveState(); renderHeader(); showTest(el, "err", "✕ No WATI endpoint configured."); toast("WATI test failed — endpoint missing.", "err"); return; }
+  try {
+    const headers = {}; if (st.wati.token) headers["Authorization"] = "Bearer " + st.wati.token;
+    const res = await fetchTimeout(st.wati.endpoint.replace(/\/+$/,"") + "/api/v1/getWhatsAppNumberStats", { method: "GET", headers }, 8000);
+    st.wati.status = "ok"; saveState(); renderHeader(); loadSettingsUI();
+    showTest(el, "ok", "✓ WATI server reachable — HTTP " + res.status + ". If this was unexpected path, the endpoint host responded; use the template send to verify credentials fully.");
+    toast("WATI server reachable (HTTP " + res.status + ").");
+  } catch (e){
+    st.wati.status = "error"; saveState(); renderHeader(); loadSettingsUI();
+    showTest(el, "err", "✕ Could not reach WATI endpoint from this browser (" + (e && e.name === "AbortError" ? "timed out" : "network/CORS blocked") + "). Check the URL, and consider a server-side proxy for production.");
+    toast("WATI connection test failed.", "err");
+  }
+}
+async function testWaha(){
+  collectSettings(); saveState(); renderHeader();
+  const el = $("wahaTestResult"); const st = S.settings;
+  showTest(el, "busy", "Checking WAHA session “" + (st.waha.session || "default") + "” …");
+  if (st.mode === "demo"){ await sleep(800); st.waha.status = "ok"; saveState(); renderHeader(); loadSettingsUI(); showTest(el, "ok", "✓ Demo mode: WAHA config validated locally (base " + (st.waha.base || "not set") + ", session " + (st.waha.session || "default") + "). Switch to Live mode to ping the real session."); toast("WAHA test passed (demo)."); return; }
+  if (!st.waha.base){ st.waha.status = "error"; saveState(); renderHeader(); showTest(el, "err", "✕ No WAHA base URL configured."); toast("WAHA test failed — base URL missing.", "err"); return; }
+  try {
+    const headers = {}; if (st.waha.apiKey) headers["X-Api-Key"] = st.waha.apiKey;
+    const base = st.waha.base.replace(/\/+$/,"");
+    let res = await fetchTimeout(base + "/api/sessions/" + encodeURIComponent(st.waha.session || "default"), { method: "GET", headers }, 8000);
+    let detail = "HTTP " + res.status;
+    if (res.ok){ try { const j = await res.json(); detail += " · session status: " + ((j && (j.status || j.state)) || "present"); } catch(e){} }
+    st.waha.status = res.ok ? "ok" : "error"; saveState(); renderHeader(); loadSettingsUI();
+    showTest(el, res.ok ? "ok" : "err", (res.ok ? "✓ WAHA reachable — " : "✕ WAHA responded with an error — ") + detail + " (" + base + ")");
+    toast(res.ok ? "WAHA session check passed." : "WAHA session check failed (HTTP " + res.status + ").", res.ok ? "" : "err");
+  } catch (e){
+    st.waha.status = "error"; saveState(); renderHeader(); loadSettingsUI();
+    showTest(el, "err", "✕ Could not reach WAHA at " + st.waha.base + " (" + (e && e.name === "AbortError" ? "timed out" : "network/CORS blocked — is WAHA running and is this page allowed?") + ").");
+    toast("WAHA connection test failed.", "err");
+  }
+}
+$("watiTestBtn").addEventListener("click", testWati);
+$("wahaTestBtn").addEventListener("click", testWaha);
+let resetArmed = false, resetTimer = null;
+$("resetDataBtn").addEventListener("click", () => {
+  if (!resetArmed){
+    resetArmed = true; $("resetDataBtn").textContent = "Click again to confirm reset";
+    resetTimer = setTimeout(() => { resetArmed = false; $("resetDataBtn").textContent = "Reset all demo data"; }, 4000);
+    return;
+  }
+  clearTimeout(resetTimer);
+  localStorage.removeItem(LS_KEY);
+  S = loadState(); saveState();
+  resetArmed = false; $("resetDataBtn").textContent = "Reset all demo data";
+  initUI();
+  toast("Demo data reset to the original seeded state.");
+});
+
+/* ================= init ================= */
+
+let __entBound = false;
+function renderBell(){
+  const menu = $("bellMenu"); if (!menu) return;
+  const items = S.campaigns.slice().sort((a,b) => b.ts - a.ts).slice(0,4).map(c => ({ t: c.name, s: c.gateway + " · " + c.status + " · " + fmtDT(c.ts) }));
+  const fails = S.logs.filter(l => l.status === "Failed").length;
+  if (fails) items.unshift({ t: fails + " failed deliveries need attention", s: "Open Report and filter Status = Failed" });
+  menu.innerHTML = '<div class="bell-head"><b>Notifications</b><button class="linkbtn" id="bellClear">Mark all read</button></div>' + items.map(i => '<div class="bell-item"><b>' + esc(i.t) + '</b><small>' + esc(i.s) + '</small></div>').join("");
+  const clr = $("bellClear");
+  if (clr) clr.addEventListener("click", () => { const d = $("bellDot"); if (d) d.style.display = "none"; });
+}
+function bindEnterprise(){
+  if (__entBound) return; __entBound = true;
+  const bell = $("bellBtn");
+  if (bell) bell.addEventListener("click", e => {
+    e.stopPropagation(); renderBell();
+    const menu = $("bellMenu"); const nowHidden = menu.classList.toggle("hidden");
+    const d = $("bellDot"); if (d && !nowHidden) d.style.display = "none";
+  });
+  document.addEventListener("click", e => {
+    const m = $("bellMenu");
+    if (m && !m.classList.contains("hidden") && !(e.target.closest && e.target.closest(".bell-wrap"))) m.classList.add("hidden");
+  });
+  const gs = $("globalSearch");
+  if (gs) gs.addEventListener("keydown", e => {
+    if (e.key === "Enter"){ const q = gs.value.trim(); if (!q) return; $("repSearch").value = q; repPage = 1; switchView("report"); toast("Report filtered by your search."); }
+  });
+  document.addEventListener("keydown", e => {
+    const tag = (document.activeElement && document.activeElement.tagName) || "";
+    if (e.key === "/" && !/INPUT|TEXTAREA|SELECT/.test(tag)){ e.preventDefault(); if (gs) gs.focus(); }
+  });
+  const pill = $("modePill");
+  if (pill) pill.addEventListener("click", () => {
+    S.settings.mode = S.settings.mode === "demo" ? "live" : "demo";
+    saveState(); loadSettingsUI(); renderHeader(); renderDashboard();
+    toast(S.settings.mode === "demo" ? "Switched to Demo Mode — sends are simulated." : "Switched to Live Mode — campaigns will call your configured gateways.", S.settings.mode === "demo" ? "" : "warn");
+  });
+  const r7 = $("trendRange7"), r14 = $("trendRange14");
+  if (r7) r7.addEventListener("click", () => { trendDays = 7; r7.classList.add("active"); if (r14) r14.classList.remove("active"); renderTrend(); });
+  if (r14) r14.addEventListener("click", () => { trendDays = 14; r14.classList.add("active"); if (r7) r7.classList.remove("active"); renderTrend(); });
+  const rs = $("recentSearch"); if (rs) rs.addEventListener("input", () => renderDashboard());
+  const rg = $("recentGwSel"); if (rg) rg.addEventListener("change", () => renderDashboard());
+  const pv = $("repPrev"); if (pv) pv.addEventListener("click", () => { if (repPage > 1){ repPage--; renderReport(); } });
+  const nx = $("repNext"); if (nx) nx.addEventListener("click", () => { repPage++; renderReport(); });
+  const cs = $("custSearch"); if (cs) cs.addEventListener("input", () => renderAudience());
+  const de = $("dashExportBtn");
+  if (de) de.addEventListener("click", () => { $("repSearch").value = ""; $("repCampSel").value = ""; $("repGwSel").value = ""; $("repStatusSel").value = ""; repPage = 1; switchView("report"); setTimeout(() => $("repExportBtn").click(), 60); });
+  const dn = $("dashNewTopBtn"); if (dn) dn.addEventListener("click", () => switchView("campaign"));
+  document.querySelectorAll("[data-gotosettings]").forEach(b => b.addEventListener("click", () => switchView("settings")));
+  const ws = $("wsSwitchBtn"); if (ws) ws.addEventListener("click", () => toast("Vaallink Workspace (Enterprise plan) is the active workspace in this demo."));
+}
+function initUI(){
+  bindEnterprise();
+  renderHeader();
+  renderChat(); syncQuickEdit(); renderPhone();
+  renderProvider(); renderAudience(); renderManualFields();
+  loadSettingsUI(); renderDashboard(); renderReport();
+  setStep(S.draft.step === 2 ? 2 : 1, true);
+  $("pClock").textContent = new Date().toLocaleTimeString(undefined, { hour: "numeric", minute: "2-digit" }).replace(/\s?[AP]M/i, "");
+  switchView(currentView || "dashboard");
+}
+initUI();
+</script>

@@ -3,21 +3,171 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <link
-      rel="icon"
-      type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23074742'/%3E%3Cpath d='M9 16h3.5l2-4.5 3 9 2-4.5H23' stroke='white' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round' fill='none'/%3E%3C/svg%3E"
-    />
-    <title>APH Connect — One Platform. Every Employee. Connected.</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
+    <title>Vaallink — WhatsApp Marketing Platform</title>
+    <style>
+      :root {
+        --primary-color: #25104D;
+        --accent-color: #FF6B35;
+        --bg-color: #F5F0F7;
+        --text-color: #1A1A2E;
+      }
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      body {
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        background: var(--bg-color);
+        color: var(--text-color);
+        min-height: 100vh;
+        line-height: 1.6;
+      }
+      .container {
+        max-width: 800px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      .header {
+        text-align: center;
+        padding: 40px 20px;
+      }
+      .logo {
+        width: 120px;
+        height: 120px;
+        margin: 0 auto 20px;
+        background: linear-gradient(135deg, #FF6B35 0%, #FDCE88 100%);
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: white;
+        font-weight: bold;
+        font-size: 24px;
+        box-shadow: 0 4px 15px rgba(255, 107, 53, 0.4);
+      }
+      .logo-icon {
+        width: 40px;
+        height: 40px;
+        background: white;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #FF6B35;
+        font-size: 18px;
+      }
+      .logo-text {
+        margin-left: 10px;
+      }
+      .main-title {
+        font-size: 28px;
+        font-weight: bold;
+        color: var(--primary-color);
+        margin-bottom: 5px;
+        text-align: center;
+      }
+      .subtitle {
+        font-size: 14px;
+        color: #64748B;
+        text-align: center;
+        margin-bottom: 30px;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+      }
+      .highlight {
+        color: var(--accent-color);
+        font-weight: bold;
+      }
+      .features {
+        background: white;
+        padding: 40px;
+        border-radius: 12px;
+        margin-top: 40px;
+        box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+      }
+      .features h2 {
+        color: var(--primary-color);
+        margin-bottom: 20px;
+        font-size: 20px;
+      }
+      .features ul {
+        list-style: none;
+      }
+      .features li {
+        padding: 10px 0;
+        border-bottom: 1px solid #E2E8F0;
+      }
+      .features li:last-child {
+        border-bottom: none;
+      }
+      .cta {
+        text-align: center;
+        margin-top: 40px;
+      }
+      .btn {
+        display: inline-block;
+        background: var(--primary-color);
+        color: white;
+        padding: 12px 24px;
+        text-decoration: none;
+        border-radius: 6px;
+        font-weight: bold;
+        margin: 10px;
+      }
+      .btn-secondary {
+        background: transparent;
+        border: 2px solid var(--primary-color);
+        color: var(--primary-color);
+      }
+      .nav-links {
+        margin-top: 30px;
+        text-align: center;
+      }
+      .nav-links a {
+        color: #64748B;
+        text-decoration: none;
+        margin: 0 15px;
+        font-size: 14px;
+      }
+      .nav-links a:hover {
+        color: var(--primary-color);
+      }
+    </style>
   </head>
-  <body class="bg-[#EEF4F2] text-[#0F2321] antialiased">
-    <div id="root"></div>
-    <script type="module" src="/src/main.tsx"></script>
+  <body>
+    <div class="container">
+      <header class="header">
+        <div class="logo">
+          <div class="logo-icon">V</div>
+          <div class="logo-text">Vaallink</div>
+        </div>
+        <h1 class="main-title">Vaallink</h1>
+        <p class="subtitle"><span class="highlight">WHATSAPP</span> MARKETING PLATFORM</p>
+      </header>
+
+      <div class="features">
+        <h2>Features</h2>
+        <ul>
+          <li>Broadcast messages to thousands of customers</li>
+          <li>Automated response sequences</li>
+          <li>Campaign performance analytics</li>
+          <li>Contact list management</li>
+          <li>Template library for WhatsApp</li>
+        </ul>
+      </div>
+
+      <div class="cta">
+        <a href="#" class="btn">Get Started</a>
+        <a href="#" class="btn-secondary">Watch Demo</a>
+      </div>
+
+      <nav class="nav-links">
+        <a href="#">Features</a>
+        <a href="#">Pricing</a>
+        <a href="#">Documentation</a>
+        <a href="#">Support</a>
+      </nav>
+    </div>
   </body>
 </html>
